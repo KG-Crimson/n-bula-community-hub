@@ -15,6 +15,7 @@ import { Route as AventuraRouteImport } from './routes/aventura'
 import { Route as CalendarioRouteImport } from './routes/calendario'
 import { Route as MultimediaRouteImport } from './routes/multimedia'
 import { Route as SalonRouteImport } from './routes/salon'
+import { Route as SectoresRouteImport } from './routes/sectores'
 import { Route as TorneosRouteImport } from './routes/torneos'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const SalonRoute = SalonRouteImport.update({
   path: '/salon',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SectoresRoute = SectoresRouteImport.update({
+  id: '/sectores',
+  path: '/sectores',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TorneosRoute = TorneosRouteImport.update({
   id: '/torneos',
   path: '/torneos',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/calendario': typeof CalendarioRoute
   '/multimedia': typeof MultimediaRoute
   '/salon': typeof SalonRoute
+  '/sectores': typeof SectoresRoute
   '/torneos': typeof TorneosRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/calendario': typeof CalendarioRoute
   '/multimedia': typeof MultimediaRoute
   '/salon': typeof SalonRoute
+  '/sectores': typeof SectoresRoute
   '/torneos': typeof TorneosRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/calendario': typeof CalendarioRoute
   '/multimedia': typeof MultimediaRoute
   '/salon': typeof SalonRoute
+  '/sectores': typeof SectoresRoute
   '/torneos': typeof TorneosRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/calendario'
     | '/multimedia'
     | '/salon'
+    | '/sectores'
     | '/torneos'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/calendario'
     | '/multimedia'
     | '/salon'
+    | '/sectores'
     | '/torneos'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/calendario'
     | '/multimedia'
     | '/salon'
+    | '/sectores'
     | '/torneos'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   CalendarioRoute: typeof CalendarioRoute
   MultimediaRoute: typeof MultimediaRoute
   SalonRoute: typeof SalonRoute
+  SectoresRoute: typeof SectoresRoute
   TorneosRoute: typeof TorneosRoute
 }
 
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SalonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sectores': {
+      id: '/sectores'
+      path: '/sectores'
+      fullPath: '/sectores'
+      preLoaderRoute: typeof SectoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/torneos': {
       id: '/torneos'
       path: '/torneos'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarioRoute: CalendarioRoute,
   MultimediaRoute: MultimediaRoute,
   SalonRoute: SalonRoute,
+  SectoresRoute: SectoresRoute,
   TorneosRoute: TorneosRoute,
 }
 export const routeTree = rootRouteImport
