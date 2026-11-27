@@ -1,18 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Heart, Palette, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { assetUrl } from "@/lib/asset-url";
-import parceExpulsado from "@/assets/parce-expulsado.png.asset.json";
-import parceKiss from "@/assets/parce-kiss.png.asset.json";
-import parceObedezcan from "@/assets/parce-obedezcan.png.asset.json";
-import parceSoff from "@/assets/parce-soff.png.asset.json";
-import pnwimsKomala from "@/assets/pnwims-komala.png.asset.json";
-import pnwimsCharizard from "@/assets/pnwims-charizard.png.asset.json";
-import pnwimsHex from "@/assets/pnwims-hex.png.asset.json";
-import pnwimsShiny from "@/assets/pnwims-shiny.png.asset.json";
-import anduezaPatas from "@/assets/andueza-patas.png.asset.json";
-import anduezaMalos from "@/assets/andueza-malos.png.asset.json";
-import anduezaSoff from "@/assets/andueza-soff.png.asset.json";
 
 type Artwork = {
   title: string;
@@ -36,17 +24,17 @@ export const Route = createFileRoute("/multimedia")({
 });
 
 const ARTWORKS: Artwork[] = [
-  { title: "EXPULSADO.", artist: "@parce", likes: 512, image: assetUrl(parceExpulsado.url), tall: true },
-  { title: "Amor Greninja", artist: "@parce", likes: 342, image: assetUrl(parceKiss.url), tall: true },
-  { title: "¡Obedezcan!", artist: "@parce", likes: 289, image: assetUrl(parceObedezcan.url) },
-  { title: "La Funa a SOFF", artist: "@parce", likes: 415, image: assetUrl(parceSoff.url) },
-  { title: "Komala dormilón", artist: "@pnwims", likes: 234, image: assetUrl(pnwimsKomala.url) },
-  { title: "Charizard flamígero", artist: "@pnwims", likes: 398, image: assetUrl(pnwimsCharizard.url) },
-  { title: "Hex Maniac", artist: "@pnwims", likes: 356, image: assetUrl(pnwimsHex.url), tall: true },
-  { title: "Koraidon shiny", artist: "@pnwims", likes: 412, image: assetUrl(pnwimsShiny.url), tall: true },
-  { title: "Juegan con las patas", artist: "@andueza", likes: 187, image: assetUrl(anduezaPatas.url) },
-  { title: "Tan malos van a ser", artist: "@andueza", likes: 205, image: assetUrl(anduezaMalos.url) },
-  { title: "Soff, la mejor entrenadora", artist: "@andueza", likes: 268, image: assetUrl(anduezaSoff.url) },
+  { title: "EXPULSADO.", artist: "@parce", likes: 512, image: "/images/artwork-expulsado.svg", tall: true },
+  { title: "Amor Greninja", artist: "@parce", likes: 342, image: "/images/artwork-greninja.svg", tall: true },
+  { title: "¡Obedezcan!", artist: "@parce", likes: 289, image: "/images/artwork-obedezcan.svg" },
+  { title: "La Funa a SOFF", artist: "@parce", likes: 415, image: "/images/artwork-funa.svg" },
+  { title: "Komala dormilón", artist: "@pnwims", likes: 234, image: "/images/artwork-komala.svg" },
+  { title: "Charizard flamígero", artist: "@pnwims", likes: 398, image: "/images/artwork-charizard.svg" },
+  { title: "Hex Maniac", artist: "@pnwims", likes: 356, image: "/images/artwork-hex.svg", tall: true },
+  { title: "Koraidon shiny", artist: "@pnwims", likes: 412, image: "/images/artwork-koraidon.svg", tall: true },
+  { title: "Juegan con las patas", artist: "@andueza", likes: 187, image: "/images/artwork-patas.svg" },
+  { title: "Tan malos van a ser", artist: "@andueza", likes: 205, image: "/images/artwork-malos.svg" },
+  { title: "Soff, la mejor entrenadora", artist: "@andueza", likes: 268, image: "/images/artwork-soff.svg" },
 ];
 
 function MultimediaPage() {

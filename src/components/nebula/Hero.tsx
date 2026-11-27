@@ -1,5 +1,3 @@
-import logoAsset from "@/assets/nebula-logo-v5.png.asset.json";
-import { assetUrl } from "@/lib/asset-url";
 import { Bell, Users, Activity } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
@@ -14,7 +12,7 @@ export function Hero() {
 
         <div className="relative animate-float-slow">
           <img
-            src={assetUrl(logoAsset.url)}
+            src="/images/nebula-logo.svg"
             alt="Nébula"
             width={1152}
             height={576}

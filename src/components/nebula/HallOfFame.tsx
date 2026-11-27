@@ -1,14 +1,16 @@
 import { useState } from "react";
 import solgaleo from "@/assets/const-solgaleo.png";
 import lunala from "@/assets/const-lunala.png";
-import tezcatWinner from "@/assets/tezcat-winner.png.asset.json";
-import copaV1 from "@/assets/copa-nebula-v1.png.asset.json";
-import copaV2 from "@/assets/copa-nebula-v2.jpeg.asset.json";
-import copaV3 from "@/assets/copa-nebula-v3.png.asset.json";
-import copaV4 from "@/assets/copa-nebula-v4.png.asset.json";
-import copaV5 from "@/assets/copa-nebula-v5.png.asset.json";
-import { assetUrl } from "@/lib/asset-url";
-import { Crown, ChevronDown, Users, Gamepad2, Trophy, Sparkles } from "lucide-react";
+import {
+  Crown,
+  ChevronDown,
+  Users,
+  Gamepad2,
+  Trophy,
+  Sparkles,
+  ExternalLink,
+  Medal,
+} from "lucide-react";
 
 const PMD_PORTRAIT = "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait";
 
@@ -21,16 +23,21 @@ type Champion = {
   game: string;
   players: string;
   status?: "completed" | "ongoing";
-  team: { id: number; name: string }[];
+  team: TeamMember[];
+  teams?: TeamPaste[];
+  runnerUp?: { handle: string; teams: TeamPaste[] };
 };
+
+type TeamMember = { id: number; name: string };
+type TeamPaste = { label: string; url: string; members?: TeamMember[] };
 
 const CHAMPS: Champion[] = [
   {
     volume: "V1",
     handle: "@Tezcat",
     avatarSeed: "tezcat",
-    avatarSrc: assetUrl(tezcatWinner.url),
-    logoSrc: assetUrl(copaV1.url),
+    avatarSrc: "/images/tezcat-winner.svg",
+    logoSrc: "/images/copa-nebula-v1.svg",
     game: "Pokémon Negro",
     players: "16 personas",
     team: [
@@ -46,8 +53,8 @@ const CHAMPS: Champion[] = [
     volume: "V2",
     handle: "@Tezcat",
     avatarSeed: "tezcat2",
-    avatarSrc: assetUrl(tezcatWinner.url),
-    logoSrc: assetUrl(copaV2.url),
+    avatarSrc: "/images/tezcat-winner.svg",
+    logoSrc: "/images/copa-nebula-v2.svg",
     game: "Pokémon Platino",
     players: "40 personas",
     team: [
@@ -63,8 +70,8 @@ const CHAMPS: Champion[] = [
     volume: "V3",
     handle: "@Tezcat",
     avatarSeed: "tezcat3",
-    avatarSrc: assetUrl(tezcatWinner.url),
-    logoSrc: assetUrl(copaV3.url),
+    avatarSrc: "/images/tezcat-winner.svg",
+    logoSrc: "/images/copa-nebula-v3.svg",
     game: "Pokémon Ultra Sol",
     players: "60 personas",
     team: [
@@ -80,7 +87,7 @@ const CHAMPS: Champion[] = [
     volume: "V4",
     handle: "Roll",
     avatarSeed: "roll",
-    logoSrc: assetUrl(copaV4.url),
+    logoSrc: "/images/copa-nebula-v4.svg",
     game: "Pokémon X",
     players: "80 personas",
     team: [
@@ -94,13 +101,203 @@ const CHAMPS: Champion[] = [
   },
   {
     volume: "V5",
-    handle: "En curso",
-    avatarSeed: "current",
-    logoSrc: assetUrl(copaV5.url),
+    handle: "@Atomic",
+    avatarSeed: "atomic",
+    logoSrc: "/images/copa-nebula-v5.svg",
     game: "Pokémon HeartGold",
     players: "80 personas",
-    status: "ongoing",
+    status: "completed",
     team: [],
+    teams: [
+      {
+        label: "Equipo 1",
+        url: "https://pokepast.es/5a01f6689240174e",
+        members: [
+          { id: 405, name: "Higuain" },
+          { id: 6, name: "Benzema" },
+          { id: 468, name: "Modric" },
+          { id: 477, name: "Caparazz" },
+          { id: 289, name: "Neymar" },
+          { id: 474, name: "Casemiro" },
+        ],
+      },
+      {
+        label: "Equipo 2",
+        url: "https://pokepast.es/ff7c95a9cc586aa6",
+        members: [
+          { id: 411, name: "Saliba" },
+          { id: 395, name: "Palacios" },
+          { id: 448, name: "Koke" },
+          { id: 350, name: "Rivaldo" },
+          { id: 130, name: "Pele" },
+          { id: 197, name: "Tchoameni" },
+        ],
+      },
+      {
+        label: "Equipo 3",
+        url: "https://pokepast.es/43259d51b70eb6b8",
+        members: [
+          { id: 143, name: "Batistuta" },
+          { id: 372, name: "Harry Kane" },
+          { id: 323, name: "Gavi" },
+          { id: 452, name: "Casillas" },
+          { id: 445, name: "Lamine" },
+          { id: 472, name: "Joao Felix" },
+        ],
+      },
+    ],
+  },
+  {
+    volume: "V6",
+    handle: "@Tezcat",
+    avatarSeed: "tezcat-v6",
+    game: "Pokémon Zafiro Alfa",
+    players: "80 personas",
+    status: "completed",
+    team: [],
+    teams: [
+      {
+        label: "Equipo 1",
+        url: "https://pokepast.es/4b313f7b46b17db2",
+        members: [
+          { id: 398, name: "Bryan13" },
+          { id: 563, name: "Aro" },
+          { id: 130, name: "MarcumicsCapi" },
+          { id: 428, name: "Carcrackx" },
+          { id: 479, name: "Clover" },
+          { id: 445, name: "Ral" },
+        ],
+      },
+      {
+        label: "Equipo 2",
+        url: "https://pokepast.es/089f4e1f800acc2e",
+        members: [
+          { id: 466, name: "Sebax" },
+          { id: 658, name: "Daren" },
+          { id: 169, name: "Molina" },
+          { id: 392, name: "Timy 🐒" },
+          { id: 212, name: "Clover 2" },
+          { id: 248, name: "Kirii" },
+        ],
+      },
+      {
+        label: "Equipo 3",
+        url: "https://pokepast.es/e744ccb841395102",
+        members: [
+          { id: 242, name: "Metal" },
+          { id: 395, name: "Malevolo" },
+          { id: 356, name: "AroYuuki" },
+          { id: 478, name: "Nikolas" },
+          { id: 365, name: "Soff" },
+          { id: 282, name: "Nepherithe" },
+        ],
+      },
+    ],
+    runnerUp: {
+      handle: "@uyitoo",
+      teams: [
+        {
+          label: "Equipo 1",
+          url: "https://pokepast.es/422aeddaffa5a3ae",
+          members: [
+            { id: 55, name: "As" },
+            { id: 477, name: "Kammui" },
+            { id: 6, name: "Julio" },
+            { id: 350, name: "Mimicropene" },
+            { id: 445, name: "Femchomp" },
+            { id: 671, name: "Coma" },
+          ],
+        },
+        {
+          label: "Equipo 2",
+          url: "https://pokepast.es/e1482fe9b3f76553",
+          members: [
+            { id: 282, name: "Femboy" },
+            { id: 479, name: "Turrón" },
+            { id: 317, name: "David" },
+            { id: 497, name: "Guevo" },
+            { id: 160, name: "Poploido" },
+            { id: 392, name: "Baila Vini" },
+          ],
+        },
+        {
+          label: "Equipo 3",
+          url: "https://pokepast.es/156b273df6beb2c9",
+          members: [
+            { id: 681, name: "Zangetsu" },
+            { id: 630, name: "Coja sonica" },
+            { id: 142, name: "Electromotor" },
+            { id: 254, name: "Valusd" },
+            { id: 80, name: "davosoyperua" },
+            { id: 257, name: "Josecock" },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    volume: "V7",
+    handle: "@Hex",
+    avatarSeed: "hex",
+    game: "Pokémon Negro 2",
+    players: "80 personas",
+    status: "completed",
+    team: [],
+    teams: [
+      {
+        label: "Equipo 1",
+        url: "https://pokepast.es/52f85ba65b87df3d",
+        members: [
+          { id: 637, name: "Jesus" },
+          { id: 233, name: "Epilepsia" },
+          { id: 452, name: "Tapias" },
+          { id: 254, name: "Sceptile" },
+          { id: 567, name: "Guacamaya" },
+          { id: 115, name: "DinoRey" },
+        ],
+      },
+      {
+        label: "Equipo 2",
+        url: "https://pokepast.es/33087842d72a50f3",
+        members: [
+          { id: 510, name: "Velasco" },
+          { id: 121, name: "Ginka" },
+          { id: 555, name: "Daru" },
+          { id: 479, name: "JeyD" },
+          { id: 149, name: "Pitahaya" },
+          { id: 28, name: "Towers" },
+        ],
+      },
+      {
+        label: "Equipo 3",
+        url: "https://pokepast.es/9ade88e7e604e2d7",
+        members: [
+          { id: 405, name: "Sapo1" },
+          { id: 6, name: "Chorizard" },
+          { id: 196, name: "Solangel" },
+          { id: 593, name: "Casper" },
+          { id: 373, name: "Sapo2" },
+          { id: 227, name: "Sarmaroit" },
+        ],
+      },
+    ],
+    runnerUp: {
+      handle: "@Rudy",
+      teams: [
+        {
+          label: "Equipo 1",
+          url: "https://teams.pokemonshowdown.com/view/2087538-89q2srdjsgv8u89jbrvw",
+        },
+        {
+          label: "Equipo 2",
+          url: "https://teams.pokemonshowdown.com/view/2090710-qr1p6emio2w15rgt8rke",
+        },
+        {
+          label: "Equipo 3",
+          url: "https://teams.pokemonshowdown.com/view/2090702-zq434eov6vkjkx4i8r0p",
+        },
+      ],
+    },
   },
 ];
 
@@ -158,6 +355,9 @@ function TournamentLogo({ champ }: { champ: Champion }) {
         height={160}
         loading="lazy"
         decoding="async"
+        onError={(event) => {
+          event.currentTarget.src = "/images/copa-nebula-v5.svg";
+        }}
         className="h-full w-full object-cover object-center"
       />
     );
@@ -174,6 +374,78 @@ function TournamentLogo({ champ }: { champ: Champion }) {
         <div className="text-[8px] tracking-[0.25em] text-white/70 mt-0.5">NEBULA</div>
       </div>
     </div>
+  );
+}
+
+function TeamRoster({ members }: { members: TeamMember[] }) {
+  return (
+    <div className="grid grid-cols-6 gap-1.5 sm:gap-2 place-items-center">
+      {members.map((member) => (
+        <div key={member.id} className="group/poke flex flex-col items-center">
+          <div
+            title={member.name}
+            className="relative inline-flex items-center justify-center rounded-md bg-background/60 overflow-hidden hover:shadow-[0_0_16px_oklch(0.83_0.16_85/0.5)] transition-all"
+          >
+            <img
+              src={`${PMD_PORTRAIT}/${String(member.id).padStart(4, "0")}/Normal.png`}
+              alt={member.name}
+              loading="lazy"
+              decoding="async"
+              width={40}
+              height={40}
+              onError={(event) => {
+                event.currentTarget.src = "/images/tezcat-winner.svg";
+              }}
+              style={{ imageRendering: "pixelated" }}
+              className="block h-10 w-10 sm:h-12 sm:w-12 object-contain"
+            />
+            <div className="absolute inset-0 rounded-[inherit] border border-gold/30 group-hover/poke:border-gold pointer-events-none z-10" />
+          </div>
+          <div className="mt-1 text-[9px] text-muted-foreground truncate max-w-[64px] text-center">
+            {member.name}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function TeamPasteList({
+  heading,
+  teams,
+}: {
+  heading: string;
+  teams: TeamPaste[];
+}) {
+  return (
+    <section className="space-y-5">
+      <h3 className="text-[10px] font-bold tracking-[0.3em] text-gold/80">{heading}</h3>
+      {teams.map((team) => (
+        <div key={team.label}>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="text-[10px] font-bold tracking-[0.3em] text-gold/80">
+              {team.label.toUpperCase()}
+            </div>
+            <a
+              href={team.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 px-3 py-1.5 text-[10px] font-bold tracking-wider text-gold transition-colors hover:bg-gold/10"
+            >
+              VER EN {team.url.includes("pokepast.es") ? "POKÉPASTE" : "POKÉMON SHOWDOWN"}
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
+          {team.members?.length ? (
+            <TeamRoster members={team.members} />
+          ) : (
+            <p className="text-xs text-muted-foreground italic">
+              Abre el enlace para ver el equipo completo.
+            </p>
+          )}
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -251,7 +523,11 @@ function ChampionCard({ champ }: { champ: Champion }) {
             <div className="h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent mb-4" />
 
             {/* Winner + game info */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+            <div
+              className={`grid grid-cols-1 gap-3 mb-5 ${
+                champ.runnerUp ? "sm:grid-cols-3" : "sm:grid-cols-2"
+              }`}
+            >
               <div className="rounded-xl border border-gold/25 bg-background/50 p-3">
                 <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.3em] text-gold/80 mb-2">
                   <Trophy className="h-3 w-3" /> GANADOR
@@ -268,6 +544,9 @@ function ChampionCard({ champ }: { champ: Champion }) {
                       height={36}
                       loading="lazy"
                       decoding="async"
+                      onError={(event) => {
+                        event.currentTarget.src = "/images/tezcat-winner.svg";
+                      }}
                       className="h-full w-full object-cover"
                     />
                   </div>
@@ -281,43 +560,41 @@ function ChampionCard({ champ }: { champ: Champion }) {
                 <div className="font-display text-base text-foreground truncate">{champ.game}</div>
                 <div className="text-xs text-muted-foreground mt-0.5">{champ.players}</div>
               </div>
+              {champ.runnerUp && (
+                <div className="rounded-xl border border-gold/25 bg-background/50 p-3">
+                  <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.3em] text-gold/80 mb-2">
+                    <Medal className="h-3 w-3" /> SUBCAMPEÓN
+                  </div>
+                  <div className="font-display text-base text-foreground truncate">
+                    {champ.runnerUp.handle}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Champion team */}
-            {champ.team.length > 0 ? (
+            {champ.teams?.length ? (
+              <TeamPasteList heading="EQUIPOS DEL CAMPEÓN" teams={champ.teams} />
+            ) : champ.team.length > 0 ? (
               <>
-                <div className="text-[10px] font-bold tracking-[0.3em] text-gold/80 mb-3">EQUIPO CAMPEÓN</div>
-                <div className="grid grid-cols-6 gap-1.5 sm:gap-2 place-items-center">
-                  {champ.team.map((p) => (
-                    <div key={p.id} className="group/poke flex flex-col items-center">
-                      <div
-                        title={p.name}
-                        className="relative inline-flex items-center justify-center rounded-md bg-background/60 overflow-hidden hover:shadow-[0_0_16px_oklch(0.83_0.16_85/0.5)] transition-all"
-                      >
-                        <img
-                          src={`${PMD_PORTRAIT}/${String(p.id).padStart(4, "0")}/Normal.png`}
-                          alt={p.name}
-                          loading="lazy"
-                          decoding="async"
-                          width={40}
-                          height={40}
-                          style={{ imageRendering: "pixelated" }}
-                          className="block h-10 w-10 sm:h-12 sm:w-12 object-contain"
-                        />
-                        <div className="absolute inset-0 rounded-[inherit] border border-gold/30 group-hover/poke:border-gold pointer-events-none z-10" />
-                      </div>
-                      <div className="mt-1 text-[9px] text-muted-foreground truncate max-w-[64px] text-center">
-                        {p.name}
-                      </div>
-                    </div>
-                  ))}
+                <div className="text-[10px] font-bold tracking-[0.3em] text-gold/80 mb-3">
+                  EQUIPO CAMPEÓN
                 </div>
+                <TeamRoster members={champ.team} />
               </>
             ) : (
               <div className="text-xs text-muted-foreground italic text-center py-3">
                 {isOngoing
                   ? "El torneo aún está en curso. ¡Pronto conoceremos al equipo campeón!"
-                  : "Equipo campeón no registrado."}
+                  : "Equipo campeón pendiente de añadir."}
+              </div>
+            )}
+            {champ.runnerUp && (
+              <div className="mt-6 border-t border-gold/20 pt-5">
+                <TeamPasteList
+                  heading={`EQUIPOS DEL SUBCAMPEÓN · ${champ.runnerUp.handle}`}
+                  teams={champ.runnerUp.teams}
+                />
               </div>
             )}
           </div>

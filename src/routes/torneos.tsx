@@ -1,31 +1,30 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { TournamentBracket } from "@/components/nebula/TournamentBracket";
-import { Calendar, Clock, Users } from "lucide-react";
+import { Calendar, Users } from "lucide-react";
 
 export const Route = createFileRoute("/torneos")({
   head: () => ({
     meta: [
       { title: "Torneos — Nébula" },
-      { name: "description", content: "Estado del torneo actual, posiciones en vivo por grupos y próximos eventos de la comunidad Nébula." },
+      { name: "description", content: "Información del próximo torneo y eventos de la comunidad Nébula." },
       { property: "og:title", content: "Torneos — Nébula" },
-      { property: "og:description", content: "Posiciones en vivo y próximos eventos competitivos de Nébula." },
+      { property: "og:description", content: "Próximo torneo y eventos competitivos de Nébula." },
     ],
   }),
   component: TorneosPage,
 });
 
 const EVENTS = [
-  { date: "AGOSTO", title: "Torneo Nébula V6 · Próxima Edición", time: "Por determinar CEST", players: 80 },
+  {
+    date: "21 DIC 2026",
+    title: "Torneo Nébula V8 · Próxima edición",
+    details: "Las dinámicas y actividades para conseguir cupo comienzan el 14 de diciembre.",
+    players: 80,
+  },
 ];
 
 function TorneosPage() {
   return (
     <div className="pt-10">
-      
-      {/* Tabla automatizada del torneo actual */}
-      <TournamentBracket />
-
-      {/* Próximos eventos de la comunidad */}
       <section className="px-4 sm:px-6 lg:px-8 pb-24 pt-10">
         <div className="mx-auto max-w-5xl">
           <div className="text-center mb-10">
@@ -41,8 +40,8 @@ function TorneosPage() {
                 </div>
                 <div className="flex-1">
                   <div className="font-semibold text-foreground">{e.title}</div>
+                  <p className="mt-1 text-xs text-muted-foreground">{e.details}</p>
                   <div className="mt-1 flex flex-wrap gap-4 text-xs text-muted-foreground">
-                    <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" /> {e.time}</span>
                     <span className="inline-flex items-center gap-1"><Users className="h-3 w-3" /> {e.players} jugadores max</span>
                   </div>
                 </div>

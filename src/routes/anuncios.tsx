@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Megaphone, Pin, Sparkles, Trophy, Users } from "lucide-react";
+import { Pin, Users } from "lucide-react";
 
 export const Route = createFileRoute("/anuncios")({
   head: () => ({
@@ -14,6 +14,14 @@ export const Route = createFileRoute("/anuncios")({
 });
 
 const ANNOUNCEMENTS = [
+  {
+    tag: "IMPORTANTE",
+    icon: Pin,
+    date: "21 DIC 2026",
+    title: "Comunicado oficial: De camino al torneo V8 Pokémon Sol y Luna",
+    body: "Hola, muy buenas a todos los participantes. Ya estamos de camino al torneo V8, que se llevará a cabo en la región de Alola. Estén atentos a las dinámicas y actividades que comenzarán el 14 de diciembre para que puedan ganar su lugar en esta nueva aventura.",
+    pinned: true,
+  },
   {
     tag: "IMPORTANTE",
     icon: Pin,

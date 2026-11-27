@@ -9,37 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TorneosRouteImport } from './routes/torneos'
-import { Route as SalonRouteImport } from './routes/salon'
-import { Route as MultimediaRouteImport } from './routes/multimedia'
-import { Route as CalendarioRouteImport } from './routes/calendario'
-import { Route as AventuraRouteImport } from './routes/aventura'
-import { Route as AnunciosRouteImport } from './routes/anuncios'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnunciosRouteImport } from './routes/anuncios'
+import { Route as AventuraRouteImport } from './routes/aventura'
+import { Route as CalendarioRouteImport } from './routes/calendario'
+import { Route as MultimediaRouteImport } from './routes/multimedia'
+import { Route as SalonRouteImport } from './routes/salon'
+import { Route as TorneosRouteImport } from './routes/torneos'
 
-const TorneosRoute = TorneosRouteImport.update({
-  id: '/torneos',
-  path: '/torneos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SalonRoute = SalonRouteImport.update({
-  id: '/salon',
-  path: '/salon',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MultimediaRoute = MultimediaRouteImport.update({
-  id: '/multimedia',
-  path: '/multimedia',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CalendarioRoute = CalendarioRouteImport.update({
-  id: '/calendario',
-  path: '/calendario',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AventuraRoute = AventuraRouteImport.update({
-  id: '/aventura',
-  path: '/aventura',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnunciosRoute = AnunciosRouteImport.update({
@@ -47,9 +27,29 @@ const AnunciosRoute = AnunciosRouteImport.update({
   path: '/anuncios',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AventuraRoute = AventuraRouteImport.update({
+  id: '/aventura',
+  path: '/aventura',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarioRoute = CalendarioRouteImport.update({
+  id: '/calendario',
+  path: '/calendario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MultimediaRoute = MultimediaRouteImport.update({
+  id: '/multimedia',
+  path: '/multimedia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SalonRoute = SalonRouteImport.update({
+  id: '/salon',
+  path: '/salon',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TorneosRoute = TorneosRouteImport.update({
+  id: '/torneos',
+  path: '/torneos',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -123,39 +123,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/torneos': {
-      id: '/torneos'
-      path: '/torneos'
-      fullPath: '/torneos'
-      preLoaderRoute: typeof TorneosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/salon': {
-      id: '/salon'
-      path: '/salon'
-      fullPath: '/salon'
-      preLoaderRoute: typeof SalonRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/multimedia': {
-      id: '/multimedia'
-      path: '/multimedia'
-      fullPath: '/multimedia'
-      preLoaderRoute: typeof MultimediaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/calendario': {
-      id: '/calendario'
-      path: '/calendario'
-      fullPath: '/calendario'
-      preLoaderRoute: typeof CalendarioRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/aventura': {
-      id: '/aventura'
-      path: '/aventura'
-      fullPath: '/aventura'
-      preLoaderRoute: typeof AventuraRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/anuncios': {
@@ -165,11 +137,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnunciosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/aventura': {
+      id: '/aventura'
+      path: '/aventura'
+      fullPath: '/aventura'
+      preLoaderRoute: typeof AventuraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendario': {
+      id: '/calendario'
+      path: '/calendario'
+      fullPath: '/calendario'
+      preLoaderRoute: typeof CalendarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/multimedia': {
+      id: '/multimedia'
+      path: '/multimedia'
+      fullPath: '/multimedia'
+      preLoaderRoute: typeof MultimediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/salon': {
+      id: '/salon'
+      path: '/salon'
+      fullPath: '/salon'
+      preLoaderRoute: typeof SalonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/torneos': {
+      id: '/torneos'
+      path: '/torneos'
+      fullPath: '/torneos'
+      preLoaderRoute: typeof TorneosRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -187,3 +187,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

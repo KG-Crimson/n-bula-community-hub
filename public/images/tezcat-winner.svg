@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#9333ea"/><stop offset="1" stop-color="#24103d"/></linearGradient></defs>
+  <rect width="256" height="256" rx="128" fill="url(#g)"/>
+  <circle cx="128" cy="128" r="78" fill="#d4af37" opacity=".18"/>
+  <path d="M128 55l18 52 55 2-43 33 15 54-45-31-45 31 15-54-43-33 55-2z" fill="#d4af37"/>
+  <text x="128" y="225" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">@TEZCAT</text>
+</svg>
