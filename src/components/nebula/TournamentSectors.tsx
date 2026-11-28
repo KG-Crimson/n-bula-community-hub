@@ -237,6 +237,66 @@ const TOURNAMENTS: SectorTournament[] = [
     championSector: "Zero",
     sectors: V7_SECTORS,
   },
+  {
+    volume: "V8",
+    game: "Pokémon Luna",
+    sectors: [
+      { name: "Arkan", participants: [] },
+      { name: "Nexum", participants: [] },
+      { name: "Galax", participants: [] },
+      { name: "Xenon", participants: [] },
+    ],
+  },
+];
+
+const SECTOR_SCORES = [
+  { action: "Victoria en Showdown", points: "+5" },
+  { action: "Cada 5 vidas conservadas", points: "+1" },
+  { action: "Clasificar a Playoffs", points: "+10" },
+  { action: "Pasar una ronda de Playoffs", points: "+5" },
+  { action: "Misiones especiales", points: "Variable" },
+];
+
+const SECTOR_NAMES = ["Arkan", "Nexum", "Galax", "Xenon"];
+
+const MISSION_TYPES = [
+  "Resolver acertijos o misterios.",
+  "Encontrar información.",
+  "Conseguir determinados objetos.",
+  "Completar objetivos dentro del Locke.",
+  "Participar en combates aleatorios.",
+  "Asistir a eventos especiales y cumplir desafíos colectivos.",
+];
+
+const COLLABORATION_OPTIONS = [
+  "Intercambiar objetos y Pokémon según las reglas.",
+  "Compartir recursos e información obtenida legalmente.",
+  "Dar consejos y ayudarse con misiones.",
+  "Resolver acertijos en conjunto.",
+];
+
+const INDIVIDUAL_RECOGNITIONS = [
+  {
+    title: "MVP DEL SECTOR",
+    description: "Participante que más puntos haya generado para su sector.",
+  },
+  {
+    title: "MEJOR COMBATIENTE",
+    description: "Participante con más victorias en Showdown.",
+  },
+  {
+    title: "ÚLTIMO EN CAER",
+    description: "Participante que sea subcampeón del torneo principal.",
+  },
+  {
+    title: "MEJOR COMPAÑERO",
+    description: "Participante que más destaque por ayudar a los integrantes de su sector.",
+  },
+  {
+    title: "SORPRESA DEL TORNEO",
+    description:
+      "Participante poco conocido o con malas rachas anteriores que logre llegar a Playoffs.",
+  },
 ];
 
 export function TournamentSectors() {
@@ -261,13 +321,332 @@ export function TournamentSectors() {
             <TournamentCard key={tournament.volume} tournament={tournament} />
           ))}
         </div>
+
+        <SectorChampionshipInfo />
       </div>
     </section>
   );
 }
 
+function SectorChampionshipInfo() {
+  return (
+    <section className="mt-14 space-y-8">
+      <header className="text-center">
+        <div className="mb-3 text-[10px] font-bold tracking-[0.4em] text-gold">
+          COPA NÉBULA V8
+        </div>
+        <h2 className="font-display text-2xl text-gold-gradient sm:text-3xl md:text-4xl">
+          CAMPEONATO DE SECTORES
+        </h2>
+        <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground md:text-base">
+          Cada participante tendrá un sector asignado y permanecerá en él
+          durante toda la competición.
+        </p>
+      </header>
+
+      <section className="card-nebula rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-7">
+        <h3 className="mb-3 font-display text-xl text-gold">
+          ¿QUÉ SIGNIFICA PERTENECER A UN SECTOR?
+        </h3>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Aunque la Copa Nébula es individual, los resultados de cada
+          participante también afectan a su sector. Ganar combates de Showdown,
+          clasificar a Playoffs y conservar vidas aporta al rendimiento del
+          equipo; por eso, cada integrante tiene motivos para ayudar a que su
+          sector logre el mejor resultado.
+        </p>
+      </section>
+
+      <section className="card-nebula rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-7">
+        <div className="mb-5">
+          <div className="text-[10px] font-bold tracking-[0.3em] text-gold/70">
+            PUNTUACIÓN
+          </div>
+          <h3 className="font-display text-xl text-gold sm:text-2xl">
+            ¿CÓMO SUMAN PUNTOS LOS SECTORES?
+          </h3>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[320px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-gold/20 text-xs uppercase tracking-wider text-gold">
+                <th className="px-3 py-3 font-bold">Acción</th>
+                <th className="px-3 py-3 text-right font-bold">Puntos</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SECTOR_SCORES.map(({ action, points }) => (
+                <tr key={action} className="border-b border-gold/10 last:border-0">
+                  <td className="px-3 py-3 text-foreground/90">{action}</td>
+                  <td className="px-3 py-3 text-right font-bold text-gold">{points}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <aside className="mt-5 rounded-xl border border-pink/25 bg-pink/5 p-4">
+          <h4 className="mb-2 text-xs font-bold tracking-wider text-pink">IMPORTANTE</h4>
+          <p className="text-sm leading-relaxed text-foreground/85">
+            El campeonato de sectores no cambia los combates de Showdown: siguen
+            siendo individuales y todos deben competir normalmente. Está
+            prohibido dejarse ganar, perder intencionalmente o alterar un
+            resultado para beneficiar a un sector.
+          </p>
+        </aside>
+      </section>
+
+      <section className="card-nebula rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-7">
+        <h3 className="mb-3 font-display text-xl text-gold">SISTEMA DE VIDAS</h3>
+        <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground">
+          <li>Cada participante comienza el Locke con 20 vidas.</li>
+          <li>
+            Cada sector puede reunir como máximo 400 vidas entre sus 20
+            participantes. Cada 5 vidas conservadas otorgan 1 punto, por lo que
+            el máximo del sector en este apartado es de 80 puntos.
+          </li>
+          <li>Las vidas se contabilizarán al cierre de cada tramo.</li>
+        </ul>
+      </section>
+
+      <section className="card-nebula rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-7">
+        <h3 className="mb-3 font-display text-xl text-gold">
+          MISIONES Y EVENTOS ESPECIALES
+        </h3>
+        <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+          Durante el Locke podrán aparecer misiones especiales relacionadas con
+          el S.S. NOVA para que los integrantes de los sectores colaboren.
+          También serán una forma importante de conseguir puntos; su valor
+          dependerá de la dificultad.
+        </p>
+        <ul className="mb-5 grid gap-2 sm:grid-cols-2">
+          {MISSION_TYPES.map((mission) => (
+            <li
+              key={mission}
+              className="rounded-xl border border-gold/10 bg-background/50 px-3 py-2 text-sm text-foreground/85"
+            >
+              {mission}
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Cada misión indicará claramente su objetivo, el tiempo disponible, la
+          recompensa y las reglas específicas.
+        </p>
+        <div className="mt-5 rounded-xl border border-gold/10 bg-background/50 p-4">
+          <h4 className="mb-2 text-xs font-bold tracking-wider text-gold">
+            COMBATES ALEATORIOS
+          </h4>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            El jugador podrá recibir ayuda de sus compañeros. Cada luchador
+            estará en un canal de voz individual junto a un administrador que
+            supervisará la llamada. Los compañeros pueden ayudar a analizar la
+            situación, tomar decisiones y elegir estrategias, pero el jugador
+            debe ejecutar las acciones dentro del juego.
+          </p>
+        </div>
+      </section>
+
+      <section className="grid gap-6 lg:grid-cols-2">
+        <div className="card-nebula rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-7">
+          <h3 className="mb-3 font-display text-xl text-gold">
+            COLABORACIÓN ENTRE INTEGRANTES
+          </h3>
+          <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+            Los integrantes de un mismo sector pueden ayudarse durante el
+            Locke, siempre que la colaboración esté permitida por las reglas
+            generales.
+          </p>
+          <ul className="space-y-2 text-sm text-foreground/85">
+            {COLLABORATION_OPTIONS.map((option) => (
+              <li key={option} className="flex gap-2">
+                <span className="text-gold">•</span>
+                <span>{option}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="card-nebula rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-7">
+          <h3 className="mb-3 font-display text-xl text-gold">INTERCAMBIOS</h3>
+          <ul className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <li>
+              Cada jugador puede realizar un máximo de 2 intercambios por tramo
+              —objetos o Pokémon—, hasta un total de 8 durante el torneo. Los
+              intercambios no son acumulables y cada especie de Pokémon solo
+              puede intercambiarse una vez entre todos los tramos.
+            </li>
+            <li>
+              Los intercambios son definitivos: no se pueden revertir ni
+              recuperar los Pokémon entregados.
+            </li>
+            <li>
+              El intercambio de objetos no tiene límite de cantidad, pero ambos
+              objetos deben pertenecer a la misma categoría. Por ejemplo:
+              bayas por bayas, objetos competitivos por competitivos, objetos
+              evolutivos por evolutivos y objetos curativos por curativos. No se
+              permite intercambiar objetos de categorías diferentes.
+            </li>
+            <li>
+              Todos los intercambios deben quedar registrados en un Excel o en
+              una página.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="card-nebula rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-7">
+        <h3 className="mb-3 font-display text-xl text-gold">COMPARTIR INFORMACIÓN</h3>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Se puede compartir información sobre rivales a los que los integrantes
+          podrían enfrentarse, siempre que se haya obtenido de manera legal y
+          legítima durante el torneo. Compartir información de un rival al que
+          no se enfrentó el jugador o que se obtuvo ilegalmente puede causar una
+          resta de puntos al sector. La confianza, la honestidad y el juego
+          limpio son fundamentales.
+        </p>
+      </section>
+
+      <section className="card-nebula rounded-2xl border border-pink/25 bg-pink/5 p-5 sm:p-7">
+        <h3 className="mb-3 font-display text-xl text-pink">REGLAS IMPORTANTES</h3>
+        <p className="mb-4 text-sm leading-relaxed text-foreground/85">
+          El Campeonato de Sectores no reemplaza ni modifica el reglamento
+          principal de la Copa Nébula. Todas las reglas del Locke y de Showdown
+          siguen siendo obligatorias.
+        </p>
+        <p className="mb-2 text-sm font-semibold text-foreground">Está prohibido:</p>
+        <ul className="grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
+          {[
+            "Dejarse ganar o perder intencionalmente para beneficiar a un sector.",
+            "Alterar resultados o manipular combates.",
+            "Romper las reglas del Locke para conseguir puntos.",
+            "Utilizar información obtenida de forma prohibida.",
+            "Realizar cualquier acción que perjudique deliberadamente la competición.",
+          ].map((rule) => (
+            <li key={rule} className="flex gap-2">
+              <span className="text-pink">•</span>
+              <span>{rule}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="card-nebula rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-7">
+        <div className="mb-5">
+          <div className="text-[10px] font-bold tracking-[0.3em] text-gold/70">
+            CLASIFICACIÓN
+          </div>
+          <h3 className="font-display text-xl text-gold sm:text-2xl">
+            TABLA GENERAL DE SECTORES
+          </h3>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[320px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-gold/20 text-xs uppercase tracking-wider text-gold">
+                <th className="px-3 py-3">Posición</th>
+                <th className="px-3 py-3">Sector</th>
+                <th className="px-3 py-3 text-right">Puntos</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SECTOR_NAMES.map((sector, index) => (
+                <tr key={sector} className="border-b border-gold/10 last:border-0">
+                  <td className="px-3 py-3 font-mono text-gold">{index + 1}</td>
+                  <td className="px-3 py-3 font-semibold text-foreground/90">{sector}</td>
+                  <td className="px-3 py-3 text-right text-muted-foreground">0</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-sm text-muted-foreground">
+          La tabla se actualizará periódicamente para mostrar el rendimiento de
+          cada sector.
+        </p>
+      </section>
+
+      <section className="card-nebula rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-7">
+        <h3 className="mb-5 font-display text-xl text-gold sm:text-2xl">
+          RECOMPENSAS POR SECTOR
+        </h3>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <RewardCard
+            place="PRIMER LUGAR — SECTOR CAMPEÓN"
+            rewards={[
+              "Rol exclusivo de Sector Campeón V8.",
+              "1 ticket de reserva para V9, sorteado entre los 20 integrantes.",
+              "Reconocimiento dentro del S.S. NOVA.",
+            ]}
+          />
+          <RewardCard
+            place="SEGUNDO LUGAR"
+            rewards={[
+              "Título de Subcampeón de Sectores V8.",
+              "1 ticket de reserva para V9, sorteado entre 5 integrantes que el sector deberá seleccionar.",
+            ]}
+          />
+          <RewardCard place="TERCER LUGAR" rewards={["Reconocimiento de tercer lugar."]} />
+          <RewardCard
+            place="CUARTO LUGAR"
+            rewards={["Reconocimiento por participar en el Campeonato de Sectores."]}
+          />
+        </div>
+      </section>
+
+      <section className="card-nebula rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-7">
+        <h3 className="mb-5 font-display text-xl text-gold sm:text-2xl">
+          RECONOCIMIENTOS INDIVIDUALES
+        </h3>
+        <p className="mb-4 text-sm text-muted-foreground">
+          Además de la clasificación por sectores, puede haber reconocimientos
+          individuales:
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {INDIVIDUAL_RECOGNITIONS.map(({ title, description }) => (
+            <div
+              key={title}
+              className="rounded-xl border border-gold/10 bg-background/50 p-4"
+            >
+              <h4 className="mb-2 text-xs font-bold tracking-wider text-gold">{title}</h4>
+              <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="card-nebula rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-7">
+        <h3 className="mb-3 font-display text-xl text-gold">
+          BENEFICIO PARA LOS PRIMEROS LUGARES
+        </h3>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Quienes finalicen entre el 1.º y el 4.º lugar del torneo podrán elegir
+          el sector en el que competirán en el próximo torneo. Además, cada uno
+          podrá seleccionar hasta 2 participantes para que se unan a su sector
+          antes de la distribución general.
+        </p>
+      </section>
+    </section>
+  );
+}
+
+function RewardCard({ place, rewards }: { place: string; rewards: string[] }) {
+  return (
+    <div className="rounded-xl border border-gold/10 bg-background/50 p-4">
+      <h4 className="mb-3 text-xs font-bold tracking-wider text-gold">{place}</h4>
+      <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground">
+        {rewards.map((reward) => (
+          <li key={reward} className="flex gap-2">
+            <span className="text-gold">•</span>
+            <span>{reward}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function TournamentCard({ tournament }: { tournament: SectorTournament }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const detailsId = `tournament-${tournament.volume.toLowerCase()}-sectors`;
 
   return (
@@ -295,7 +674,7 @@ function TournamentCard({ tournament }: { tournament: SectorTournament }) {
               <Crown className="h-3.5 w-3.5" />
               {tournament.championSector
                 ? `SECTOR CAMPEÓN: ${tournament.championSector.toUpperCase()}`
-                : "SECTOR CAMPEÓN POR CONFIRMAR"}
+                : "SECTOR CAMPEÓN: POR DEFINIR"}
             </div>
           </div>
           <ChevronDown
@@ -360,7 +739,7 @@ function TournamentCard({ tournament }: { tournament: SectorTournament }) {
                       </ul>
                     ) : (
                       <p className="text-xs text-muted-foreground">
-                        Participantes pendientes de añadir.
+                        Participantes: por definir.
                       </p>
                     )}
                   </section>

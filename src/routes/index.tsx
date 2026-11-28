@@ -83,7 +83,7 @@ const STARS_DESKTOP: StarNode[] = [
   { to: "/multimedia", title: "MULTIMEDIA",       desc: "Galería de dibujos y arte.",       icon: ImageIcon,   x: 620, y: 130, labelAnchor: "start",  labelDx: 22,  labelDy: 6 },
   { to: "/anuncios",   title: "ANUNCIOS",         desc: "Novedades de la comunidad.",       icon: Megaphone,   x: 180, y: 130, labelAnchor: "end",    labelDx: -22, labelDy: 6 },
   { to: "/torneos",    title: "TORNEOS",          desc: "Bracket, posiciones y eventos.",   icon: Trophy,      x: 280, y: 405, labelAnchor: "end",    labelDx: -22, labelDy: 6 },
-  { to: "/calendario", title: "CALENDARIO",       desc: "Jornadas en tiempo real.",         icon: CalendarDays,x: 520, y: 405, labelAnchor: "start",  labelDx: 22,  labelDy: 6 },
+  { to: "/calendario", title: "COMBATES",         desc: "Reglas y recompensas.",             icon: CalendarDays,x: 520, y: 405, labelAnchor: "start",  labelDx: 22,  labelDy: 6 },
 ];
 
 const OUTLINE_DESKTOP: OutlinePoint[] = [
@@ -109,7 +109,7 @@ const STARS_MOBILE: StarNode[] = [
   { to: "/multimedia", title: "MULTI",   desc: "Dibujos y arte.",                  icon: ImageIcon,   x: 640, y: 130, labelAnchor: "start",  labelDx: 18,  labelDy: 5 },
   { to: "/anuncios",   title: "ANUNCIOS",desc: "Novedades.",                       icon: Megaphone,   x: 160, y: 130, labelAnchor: "end",    labelDx: -18, labelDy: 5 },
   { to: "/torneos",    title: "TORNEOS", desc: "Bracket y eventos.",               icon: Trophy,      x: 240, y: 510, labelAnchor: "end",    labelDx: -18, labelDy: 5 },
-  { to: "/calendario", title: "CALENDARIO", desc: "Jornadas en vivo.",             icon: CalendarDays,x: 560, y: 510, labelAnchor: "start",  labelDx: 18,  labelDy: 5 },
+  { to: "/calendario", title: "COMBATES",   desc: "Reglas y recompensas.",         icon: CalendarDays,x: 560, y: 510, labelAnchor: "start",  labelDx: 18,  labelDy: 5 },
 ];
 
 const OUTLINE_MOBILE: OutlinePoint[] = [
