@@ -1,7 +1,37 @@
+import { useEffect, useState } from "react";
 import { Bell, Users, Activity } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { getDiscordStats, type DiscordStats } from "@/lib/discord-stats";
 
 export function Hero() {
+  const [discordStats, setDiscordStats] = useState<DiscordStats | null>(null);
+  const [statsError, setStatsError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    const refreshStats = async () => {
+      try {
+        const stats = await getDiscordStats();
+        if (active) {
+          setDiscordStats(stats);
+          setStatsError(false);
+        }
+      } catch (error) {
+        console.error("Unable to load Discord server statistics", error);
+        if (active) setStatsError(true);
+      }
+    };
+
+    void refreshStats();
+    const intervalId = window.setInterval(() => void refreshStats(), 60_000);
+
+    return () => {
+      active = false;
+      window.clearInterval(intervalId);
+    };
+  }, []);
+
   return (
     <section id="inicio" className="relative pt-16 pb-24 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl text-center">
@@ -50,13 +80,28 @@ export function Hero() {
               </div>
             </div>
             <div className="flex items-center gap-6 sm:gap-6 pl-1 sm:pl-0">
-              <Stat icon={<Users size={16} />} value="771" label="MIEMBROS" tone="gold" />
-              <Stat icon={<Activity size={16} />} value="148" label="ONLINE" tone="green" />
+              <Stat
+                icon={<Users size={16} />}
+                value={discordStats?.members.toLocaleString("es-ES") ?? "—"}
+                label="MIEMBROS"
+                tone="gold"
+              />
+              <Stat
+                icon={<Activity size={16} />}
+                value={discordStats?.online.toLocaleString("es-ES") ?? "—"}
+                label="ONLINE"
+                tone="green"
+              />
             </div>
           </div>
+          {statsError && (
+            <p role="status" className="mt-3 text-right text-[10px] text-muted-foreground">
+              No se pudieron actualizar las cifras de Discord.
+            </p>
+          )}
           <div className="mt-5 pt-5 border-t border-gold/15 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 sm:gap-4">
-              <Badge icon={<PinkBoost />} label="16 Boosts" />
+              <Badge icon={<PinkBoost />} label={`${discordStats?.boosts ?? "—"} Boosts`} />
               <Badge icon={<Bell size={14} className="text-gold" />} label="Notificaciones" />
             </div>
             <span className="text-[10px] tracking-[0.2em] text-muted-foreground">COMMUNITY SERVER · NIVEL 3</span>

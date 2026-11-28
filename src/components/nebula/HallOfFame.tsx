@@ -90,13 +90,45 @@ const CHAMPS: Champion[] = [
     logoSrc: "/images/copa-nebula-v4.svg",
     game: "Pokémon X",
     players: "80 personas",
-    team: [
-      { id: 169, name: "Batman" },
-      { id: 465, name: "Malicius" },
-      { id: 282, name: "Yuno" },
-      { id: 242, name: "Chansilla" },
-      { id: 34, name: "El King" },
-      { id: 445, name: "Drayani" },
+    status: "completed",
+    team: [],
+    teams: [
+      {
+        label: "Equipo 1",
+        url: "https://pokepast.es/3509e36d3b38540a",
+        members: [
+          { id: 655, name: "Sabio" },
+          { id: 567, name: "Tobitaka" },
+          { id: 563, name: "Brazitos" },
+          { id: 232, name: "Ruedada" },
+          { id: 289, name: "Chikawa" },
+          { id: 479, name: "ROBO" },
+        ],
+      },
+      {
+        label: "Equipo 2",
+        url: "https://pokepast.es/d0ffa2ce7242b114",
+        members: [
+          { id: 65, name: "Alastor" },
+          { id: 630, name: "Yotra" },
+          { id: 149, name: "Bai Long" },
+          { id: 308, name: "Jakie Chan" },
+          { id: 609, name: "Nelly" },
+          { id: 715, name: "Sonico" },
+        ],
+      },
+      {
+        label: "Equipo 3",
+        url: "https://pokepast.es/d865f30a065322d3",
+        members: [
+          { id: 169, name: "Dracula" },
+          { id: 465, name: "Malicius" },
+          { id: 282, name: "Yuno" },
+          { id: 242, name: "Chansilla" },
+          { id: 34, name: "El king" },
+          { id: 445, name: "Drayano" },
+        ],
+      },
     ],
   },
   {
