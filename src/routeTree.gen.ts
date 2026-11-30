@@ -20,6 +20,7 @@ import { Route as SalonRouteImport } from './routes/salon'
 import { Route as SectoresRouteImport } from './routes/sectores'
 import { Route as TorneosRouteImport } from './routes/torneos'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAnunciosRouteImport } from './routes/admin/anuncios'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAnunciosRoute = AdminAnunciosRouteImport.update({
+  id: '/anuncios',
+  path: '/anuncios',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/salon': typeof SalonRoute
   '/sectores': typeof SectoresRoute
   '/torneos': typeof TorneosRoute
+  '/admin/anuncios': typeof AdminAnunciosRoute
   '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -100,6 +107,7 @@ export interface FileRoutesByTo {
   '/salon': typeof SalonRoute
   '/sectores': typeof SectoresRoute
   '/torneos': typeof TorneosRoute
+  '/admin/anuncios': typeof AdminAnunciosRoute
   '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
@@ -114,6 +122,7 @@ export interface FileRoutesById {
   '/salon': typeof SalonRoute
   '/sectores': typeof SectoresRoute
   '/torneos': typeof TorneosRoute
+  '/admin/anuncios': typeof AdminAnunciosRoute
   '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -129,6 +138,7 @@ export interface FileRouteTypes {
     | '/salon'
     | '/sectores'
     | '/torneos'
+    | '/admin/anuncios'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -141,6 +151,7 @@ export interface FileRouteTypes {
     | '/salon'
     | '/sectores'
     | '/torneos'
+    | '/admin/anuncios'
     | '/admin'
   id:
     | '__root__'
@@ -154,6 +165,7 @@ export interface FileRouteTypes {
     | '/salon'
     | '/sectores'
     | '/torneos'
+    | '/admin/anuncios'
     | '/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -249,14 +261,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/anuncios': {
+      id: '/admin/anuncios'
+      path: '/anuncios'
+      fullPath: '/admin/anuncios'
+      preLoaderRoute: typeof AdminAnunciosRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
 interface AdminRouteChildren {
+  AdminAnunciosRoute: typeof AdminAnunciosRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminAnunciosRoute: AdminAnunciosRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 

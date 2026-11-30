@@ -25,12 +25,10 @@ function AdminDashboard() {
       </div>
 
       <div className="card-nebula rounded-2xl border border-gold/20 p-5 sm:p-6">
-        <div className="font-display text-sm tracking-widest text-gold mb-2">
-          FASE 1 · AUTENTICACIÓN
-        </div>
+        <div className="font-display text-sm tracking-widest text-gold mb-2">FASE 2 · ANUNCIOS</div>
         <p className="text-sm text-muted-foreground">
-          El acceso del staff está activo. Las herramientas de gestión de contenido aparecerán aquí
-          conforme se implementen las siguientes fases.
+          La gestión de anuncios ya está disponible desde la navegación del panel. Otras secciones
+          se incorporarán en las siguientes fases.
         </p>
       </div>
     </div>

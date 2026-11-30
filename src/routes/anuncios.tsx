@@ -1,11 +1,25 @@
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Pin, Users } from "lucide-react";
+import { Megaphone, Pin, Users, type LucideIcon } from "lucide-react";
+import { supabase, supabaseConfigurationError } from "@/lib/supabase";
+import type { Database } from "@/types/database.types";
+
+type Announcement = Database["public"]["Tables"]["anuncios"]["Row"];
+
+const ANNOUNCEMENT_ICONS: Record<string, LucideIcon> = {
+  Megaphone,
+  Pin,
+  Users,
+};
 
 export const Route = createFileRoute("/anuncios")({
   head: () => ({
     meta: [
       { title: "Anuncios — Nébula" },
-      { name: "description", content: "Últimas novedades, comunicados y actualizaciones de la comunidad Nébula." },
+      {
+        name: "description",
+        content: "Últimas novedades, comunicados y actualizaciones de la comunidad Nébula.",
+      },
       { property: "og:title", content: "Anuncios — Nébula" },
       { property: "og:description", content: "Últimas novedades y comunicados de Nébula." },
     ],
@@ -13,92 +27,161 @@ export const Route = createFileRoute("/anuncios")({
   component: AnunciosPage,
 });
 
-const ANNOUNCEMENTS = [
-  {
-    tag: "IMPORTANTE",
-    icon: Pin,
-    date: "21 DIC 2026",
-    title: "Comunicado oficial: De camino al torneo V8 Pokémon Sol y Luna",
-    body: "Hola, muy buenas a todos los participantes. Ya estamos de camino al torneo V8, que se llevará a cabo en la región de Alola. Estén atentos a las dinámicas y actividades que comenzarán el 14 de diciembre para que puedan ganar su lugar en esta nueva aventura.",
-    pinned: true,
-  },
-  {
-    tag: "IMPORTANTE",
-    icon: Pin,
-    date: "12 JUL 2026",
-    title: "Comunicado oficial: Juego limpio en el torneo",
-    body: "Hemos detectado trampas en participantes que han modificado habilidades, añadido movimientos ilegales en la ROM base o ignorado las reglas de captura de ruta. Se han analizado las ROMs una por una y sabemos quiénes son. Si has cometido alguna ilegalidad, abre un ticket de forma sincera para evitar la expulsión inmediata; solo se aplicará una advertencia y la retirada de la presente edición. Buscamos una competencia justa y honesta para todos.",
-    pinned: true,
-  },
-  {
-    tag: "TIKTOK",
-    icon: Users,
-    date: "3 JUN 2026",
-    title: "CUENTA DE TIKTOK OFICIAL",
-    body: "Por fin después de tanto tiempo tenemos cuenta. Desde ahora, se subirán clips de los torneos, batallas, eventos etc. Quiénes tengan ideas para videos no duden en comentarlo, nos encantaría saberlo. ¡Vayan a seguirla! Enlace: ",
-    link: "https://www.tiktok.com/@servernebula", 
-  },
-  
-];
+function formatAnnouncementDate(date: string) {
+  return new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+    .format(new Date(`${date}T00:00:00Z`))
+    .replace(/\./g, "")
+    .toUpperCase();
+}
 
 function AnunciosPage() {
+  const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadAnnouncements() {
+      if (!supabase) {
+        setError(supabaseConfigurationError);
+        setLoading(false);
+        return;
+      }
+
+      const { data, error: queryError } = await supabase
+        .from("anuncios")
+        .select("*")
+        .order("pinned", { ascending: false })
+        .order("date", { ascending: false })
+        .order("created_at", { ascending: false });
+
+      if (!active) return;
+      if (queryError) {
+        console.error("No se pudieron cargar los anuncios de Supabase.", queryError);
+        setError(
+          "No se pudieron cargar los anuncios. Comprueba que la migración de Anuncios esté aplicada.",
+        );
+      } else {
+        setAnnouncements(data);
+      }
+      setLoading(false);
+    }
+
+    void loadAnnouncements();
+    const channel = supabase
+      ?.channel("public-anuncios")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "anuncios" },
+        () => void loadAnnouncements(),
+      )
+      .subscribe((status) => {
+        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+          console.error(`La suscripción en tiempo real de anuncios terminó con estado ${status}.`);
+        }
+      });
+
+    return () => {
+      active = false;
+      if (channel && supabase) void supabase.removeChannel(channel);
+    };
+  }, []);
+
   return (
-    <section className="pt-10 pb-24 px-4 sm:px-6 lg:px-8">
+    <section className="px-4 pb-24 pt-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
-        <div className="text-center mb-12">
-          <div className="text-[10px] font-bold tracking-[0.4em] text-gold mb-3">COMUNICADOS</div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-6xl text-purple-gradient">ANUNCIOS</h1>
-          <p className="mt-4 text-sm md:text-base text-muted-foreground">
+        <div className="mb-12 text-center">
+          <div className="mb-3 text-[10px] font-bold tracking-[0.4em] text-gold">COMUNICADOS</div>
+          <h1 className="font-display text-3xl text-purple-gradient sm:text-4xl md:text-6xl">
+            ANUNCIOS
+          </h1>
+          <p className="mt-4 text-sm text-muted-foreground md:text-base">
             Todo lo importante que ocurre en Nébula, en un solo sitio.
           </p>
         </div>
 
-        <div className="space-y-4">
-          {ANNOUNCEMENTS.map((a) => {
-            const Icon = a.icon;
-            return (
-              <article
-                key={a.title}
-                className={`card-nebula rounded-2xl p-5 sm:p-6 ${
-                  a.pinned ? "border-gold/50 shadow-[0_0_30px_oklch(0.83_0.16_85/0.15)]" : ""
-                }`}
-              >
-                <div className="flex items-start gap-4">
-                  <div className="h-11 w-11 shrink-0 rounded-xl grid place-items-center btn-gold">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <span className="text-[10px] font-bold tracking-[0.25em] text-gold bg-gold/10 border border-gold/30 rounded-full px-2.5 py-0.5">
-                        {a.tag}
-                      </span>
-                      {a.pinned && (
-                        <span className="text-[10px] font-bold tracking-[0.25em] text-pink">FIJADO</span>
-                      )}
-                      <span className="text-[10px] tracking-[0.2em] text-muted-foreground ml-auto">{a.date}</span>
+        {loading && (
+          <p className="text-center text-sm text-muted-foreground" aria-live="polite">
+            Cargando anuncios...
+          </p>
+        )}
+
+        {error && (
+          <p className="card-nebula rounded-2xl p-5 text-sm text-pink" role="alert">
+            {error}
+          </p>
+        )}
+
+        {!loading && !error && announcements.length === 0 && (
+          <p className="card-nebula rounded-2xl p-6 text-center text-sm text-muted-foreground">
+            Todavía no hay anuncios publicados.
+          </p>
+        )}
+
+        {!error && announcements.length > 0 && (
+          <div className="space-y-4" aria-busy={loading}>
+            {announcements.map((announcement) => {
+              const Icon = ANNOUNCEMENT_ICONS[announcement.icon_name] ?? Megaphone;
+
+              return (
+                <article
+                  key={announcement.id}
+                  className={`card-nebula rounded-2xl p-5 sm:p-6 ${
+                    announcement.pinned
+                      ? "border-gold/50 shadow-[0_0_30px_oklch(0.83_0.16_85/0.15)]"
+                      : ""
+                  }`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="btn-gold grid h-11 w-11 shrink-0 place-items-center rounded-xl">
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <h2 className="font-display text-xl sm:text-2xl text-foreground mb-2">{a.title}</h2>
-                    
-                    {/* El párrafo ahora junta el texto y el enlace clickeable directamente */}
-                    <p className="text-sm text-muted-foreground leading-relaxed break-all">
-                      {a.body}
-                      {a.link && (
-                        <a 
-                          href={a.link} 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          className="text-gold hover:underline font-medium inline-block ml-1"
+                    <div className="min-w-0 flex-1">
+                      <div className="mb-2 flex flex-wrap items-center gap-2">
+                        <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.25em] text-gold">
+                          {announcement.tag}
+                        </span>
+                        {announcement.pinned && (
+                          <span className="text-[10px] font-bold tracking-[0.25em] text-pink">
+                            FIJADO
+                          </span>
+                        )}
+                        <time
+                          dateTime={announcement.date}
+                          className="ml-auto text-[10px] tracking-[0.2em] text-muted-foreground"
                         >
-                          {a.link}
-                        </a>
-                      )}
-                    </p>
+                          {formatAnnouncementDate(announcement.date)}
+                        </time>
+                      </div>
+                      <h2 className="mb-2 font-display text-xl text-foreground sm:text-2xl">
+                        {announcement.title}
+                      </h2>
+                      <p className="break-words text-sm leading-relaxed text-muted-foreground">
+                        {announcement.body}
+                        {announcement.link && (
+                          <a
+                            href={announcement.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="ml-1 inline-block break-all font-medium text-gold hover:underline"
+                          >
+                            {announcement.link}
+                          </a>
+                        )}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

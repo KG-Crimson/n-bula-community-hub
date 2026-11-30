@@ -1,10 +1,4 @@
-export type Json =
-  | string
-  | number
-  | boolean
-  | null
-  | { [key: string]: Json | undefined }
-  | Json[];
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export interface Database {
   public: {
@@ -31,6 +25,7 @@ export interface Database {
           avatar_url?: string | null;
           created_at?: string;
         };
+        Relationships: [];
       };
       anuncios: {
         Row: {
@@ -68,6 +63,7 @@ export interface Database {
           link?: string | null;
           updated_at?: string;
         };
+        Relationships: [];
       };
       tournaments: {
         Row: {
@@ -93,6 +89,7 @@ export interface Database {
           champion_sector?: string | null;
           status?: "completed" | "ongoing" | "upcoming";
         };
+        Relationships: [];
       };
       eventos: {
         Row: {
@@ -124,6 +121,7 @@ export interface Database {
           status?: "upcoming" | "active" | "done";
           updated_at?: string;
         };
+        Relationships: [];
       };
       sectors: {
         Row: {
@@ -149,6 +147,7 @@ export interface Database {
           is_champion?: boolean;
           order_index?: number;
         };
+        Relationships: [];
       };
       sector_participants: {
         Row: {
@@ -174,6 +173,7 @@ export interface Database {
           name?: string;
           order_index?: number;
         };
+        Relationships: [];
       };
       hall_of_fame: {
         Row: {
@@ -217,6 +217,7 @@ export interface Database {
           order_index?: number;
           updated_at?: string;
         };
+        Relationships: [];
       };
       champion_teams: {
         Row: {
@@ -245,6 +246,7 @@ export interface Database {
           paste_url?: string | null;
           order_index?: number;
         };
+        Relationships: [];
       };
       team_members: {
         Row: {
@@ -270,6 +272,7 @@ export interface Database {
           nickname?: string;
           order_index?: number;
         };
+        Relationships: [];
       };
       artworks: {
         Row: {
@@ -307,6 +310,7 @@ export interface Database {
           submitted_by?: string | null;
           updated_at?: string;
         };
+        Relationships: [];
       };
     };
     Views: Record<string, never>;
