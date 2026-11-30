@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/nebula/Header";
 import { Footer } from "@/components/nebula/Footer";
 import { StarField } from "@/components/nebula/StarField";
+import { AuthProvider } from "@/lib/auth";
 
 function NotFoundComponent() {
   return (
@@ -164,29 +165,31 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="relative min-h-screen text-foreground">
-        <div
-          className="fixed inset-0 -z-20 bg-cover bg-center bg-fixed"
-          style={{ backgroundImage: `url(${bg})` }}
-          aria-hidden
-        />
-        <div
-          className="fixed inset-0 -z-10"
-          style={{ background: "var(--gradient-cosmic)" }}
-          aria-hidden
-        />
-        <div className="fixed inset-0 -z-10 bg-background/55" aria-hidden />
-        <StarField />
-        <RoutePrefetcher />
-        <Header />
-        <main>
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <PageTransition>
-            <Outlet />
-          </PageTransition>
-        </main>
-        <Footer />
-      </div>
+      <AuthProvider>
+        <div className="relative min-h-screen text-foreground">
+          <div
+            className="fixed inset-0 -z-20 bg-cover bg-center bg-fixed"
+            style={{ backgroundImage: `url(${bg})` }}
+            aria-hidden
+          />
+          <div
+            className="fixed inset-0 -z-10"
+            style={{ background: "var(--gradient-cosmic)" }}
+            aria-hidden
+          />
+          <div className="fixed inset-0 -z-10 bg-background/55" aria-hidden />
+          <StarField />
+          <RoutePrefetcher />
+          <Header />
+          <main>
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <PageTransition>
+              <Outlet />
+            </PageTransition>
+          </main>
+          <Footer />
+        </div>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

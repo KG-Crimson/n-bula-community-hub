@@ -10,17 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AnunciosRouteImport } from './routes/anuncios'
 import { Route as AventuraRouteImport } from './routes/aventura'
 import { Route as CalendarioRouteImport } from './routes/calendario'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as MultimediaRouteImport } from './routes/multimedia'
 import { Route as SalonRouteImport } from './routes/salon'
 import { Route as SectoresRouteImport } from './routes/sectores'
 import { Route as TorneosRouteImport } from './routes/torneos'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnunciosRoute = AnunciosRouteImport.update({
@@ -36,6 +44,11 @@ const AventuraRoute = AventuraRouteImport.update({
 const CalendarioRoute = CalendarioRouteImport.update({
   id: '/calendario',
   path: '/calendario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MultimediaRoute = MultimediaRouteImport.update({
@@ -58,76 +71,99 @@ const TorneosRoute = TorneosRouteImport.update({
   path: '/torneos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/anuncios': typeof AnunciosRoute
   '/aventura': typeof AventuraRoute
   '/calendario': typeof CalendarioRoute
+  '/login': typeof LoginRoute
   '/multimedia': typeof MultimediaRoute
   '/salon': typeof SalonRoute
   '/sectores': typeof SectoresRoute
   '/torneos': typeof TorneosRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/anuncios': typeof AnunciosRoute
   '/aventura': typeof AventuraRoute
   '/calendario': typeof CalendarioRoute
+  '/login': typeof LoginRoute
   '/multimedia': typeof MultimediaRoute
   '/salon': typeof SalonRoute
   '/sectores': typeof SectoresRoute
   '/torneos': typeof TorneosRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/anuncios': typeof AnunciosRoute
   '/aventura': typeof AventuraRoute
   '/calendario': typeof CalendarioRoute
+  '/login': typeof LoginRoute
   '/multimedia': typeof MultimediaRoute
   '/salon': typeof SalonRoute
   '/sectores': typeof SectoresRoute
   '/torneos': typeof TorneosRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/anuncios'
     | '/aventura'
     | '/calendario'
+    | '/login'
     | '/multimedia'
     | '/salon'
     | '/sectores'
     | '/torneos'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/anuncios'
     | '/aventura'
     | '/calendario'
+    | '/login'
     | '/multimedia'
     | '/salon'
     | '/sectores'
     | '/torneos'
+    | '/admin'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/anuncios'
     | '/aventura'
     | '/calendario'
+    | '/login'
     | '/multimedia'
     | '/salon'
     | '/sectores'
     | '/torneos'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AnunciosRoute: typeof AnunciosRoute
   AventuraRoute: typeof AventuraRoute
   CalendarioRoute: typeof CalendarioRoute
+  LoginRoute: typeof LoginRoute
   MultimediaRoute: typeof MultimediaRoute
   SalonRoute: typeof SalonRoute
   SectoresRoute: typeof SectoresRoute
@@ -141,6 +177,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/anuncios': {
@@ -162,6 +205,13 @@ declare module '@tanstack/react-router' {
       path: '/calendario'
       fullPath: '/calendario'
       preLoaderRoute: typeof CalendarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/multimedia': {
@@ -192,14 +242,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TorneosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
   AnunciosRoute: AnunciosRoute,
   AventuraRoute: AventuraRoute,
   CalendarioRoute: CalendarioRoute,
+  LoginRoute: LoginRoute,
   MultimediaRoute: MultimediaRoute,
   SalonRoute: SalonRoute,
   SectoresRoute: SectoresRoute,

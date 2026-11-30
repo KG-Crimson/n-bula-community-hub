@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useAuth } from "@/lib/auth";
 
 const NAV = [
   { label: "INICIO", to: "/" as const },
@@ -15,6 +16,23 @@ const NAV = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [authActionError, setAuthActionError] = useState(false);
+  const { authError, isStaff, loading, signOut, user } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleSignOut() {
+    setAuthActionError(false);
+    try {
+      const error = await signOut();
+      if (error) throw error;
+      setOpen(false);
+      void navigate({ to: "/" });
+    } catch (error) {
+      console.error("No se pudo cerrar la sesión.", error);
+      setAuthActionError(true);
+    }
+  }
+
   return (
     <header className="sticky top-0 z-40 backdrop-blur-xl border-b border-gold/20 bg-background/60">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -36,14 +54,48 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <a
-          href="https://discord.gg/GDPyeD7A3R"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden lg:inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold tracking-widest btn-gold hover:btn-gold-hover whitespace-nowrap"
-        >
-          UNIRSE AL DISCORD
-        </a>
+        <div className="hidden lg:flex items-center gap-2">
+          {!loading &&
+            (user ? (
+              <>
+                {isStaff && (
+                  <>
+                    <span className="rounded-full border border-gold/30 px-3 py-1.5 text-[10px] font-bold tracking-widest text-gold">
+                      STAFF
+                    </span>
+                    <Link
+                      to="/admin"
+                      className="rounded-full border border-gold/30 px-4 py-2 text-[10px] font-bold tracking-widest text-gold hover:bg-gold/10"
+                    >
+                      PANEL
+                    </Link>
+                  </>
+                )}
+                <button
+                  type="button"
+                  onClick={() => void handleSignOut()}
+                  className="rounded-full border border-gold/30 px-4 py-2 text-[10px] font-bold tracking-widest text-foreground hover:bg-gold/10"
+                >
+                  CERRAR SESIÓN
+                </button>
+              </>
+            ) : (
+              <Link
+                to="/login"
+                className="rounded-full border border-gold/30 px-4 py-2 text-[10px] font-bold tracking-widest text-gold hover:bg-gold/10"
+              >
+                INICIAR SESIÓN
+              </Link>
+            ))}
+          <a
+            href="https://discord.gg/GDPyeD7A3R"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold tracking-widest btn-gold hover:btn-gold-hover whitespace-nowrap"
+          >
+            UNIRSE AL DISCORD
+          </a>
+        </div>
         <button
           className="lg:hidden text-gold p-1"
           onClick={() => setOpen(!open)}
@@ -67,10 +119,47 @@ export function Header() {
               {n.label}
             </Link>
           ))}
+          {!loading &&
+            (user ? (
+              <>
+                {isStaff && (
+                  <Link
+                    to="/admin"
+                    onClick={() => setOpen(false)}
+                    className="rounded-full border border-gold/30 px-5 py-2 text-xs font-bold tracking-widest text-gold text-center"
+                  >
+                    PANEL STAFF
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={() => void handleSignOut()}
+                  className="rounded-full border border-gold/30 px-5 py-2 text-xs font-bold tracking-widest text-foreground"
+                >
+                  CERRAR SESIÓN
+                </button>
+              </>
+            ) : (
+              <Link
+                to="/login"
+                onClick={() => setOpen(false)}
+                className="rounded-full border border-gold/30 px-5 py-2 text-xs font-bold tracking-widest text-gold text-center"
+              >
+                INICIAR SESIÓN
+              </Link>
+            ))}
           <a href="https://discord.gg/GDPyeD7A3R" target="_blank" rel="noopener noreferrer" className="rounded-full px-5 py-2 text-xs font-bold tracking-widest btn-gold text-center">
             UNIRSE AL DISCORD
           </a>
         </div>
+      )}
+      {(authActionError || (user && !loading && authError)) && (
+        <p
+          role="alert"
+          className="border-t border-red-500/20 bg-red-500/10 px-4 py-2 text-center text-xs text-red-300"
+        >
+          {authActionError ? "No se pudo cerrar la sesión. Inténtalo de nuevo." : authError}
+        </p>
       )}
     </header>
   );
