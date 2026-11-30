@@ -473,6 +473,193 @@ export interface Database {
           },
         ];
       };
+      combat_rule_groups: {
+        Row: {
+          id: string;
+          tournament_id: string;
+          title: string;
+          icon_name: "swords" | "shield" | "gauge" | "sparkles" | "gavel";
+          order_index: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          tournament_id: string;
+          title: string;
+          icon_name?: "swords" | "shield" | "gauge" | "sparkles" | "gavel";
+          order_index?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          tournament_id?: string;
+          title?: string;
+          icon_name?: "swords" | "shield" | "gauge" | "sparkles" | "gavel";
+          order_index?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "combat_rule_groups_tournament_id_fkey";
+            columns: ["tournament_id"];
+            isOneToOne: false;
+            referencedRelation: "tournaments";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      combat_rules: {
+        Row: {
+          id: string;
+          group_id: string;
+          body: string;
+          order_index: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          group_id: string;
+          body: string;
+          order_index?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          group_id?: string;
+          body?: string;
+          order_index?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "combat_rules_group_id_fkey";
+            columns: ["group_id"];
+            isOneToOne: false;
+            referencedRelation: "combat_rule_groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      combat_reward_groups: {
+        Row: {
+          id: string;
+          tournament_id: string;
+          title: string;
+          icon_name: "trophy" | "skull" | "shield-check";
+          order_index: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          tournament_id: string;
+          title: string;
+          icon_name?: "trophy" | "skull" | "shield-check";
+          order_index?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          tournament_id?: string;
+          title?: string;
+          icon_name?: "trophy" | "skull" | "shield-check";
+          order_index?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "combat_reward_groups_tournament_id_fkey";
+            columns: ["tournament_id"];
+            isOneToOne: false;
+            referencedRelation: "tournaments";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      combat_rewards: {
+        Row: {
+          id: string;
+          group_id: string;
+          body: string;
+          order_index: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          group_id: string;
+          body: string;
+          order_index?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          group_id?: string;
+          body?: string;
+          order_index?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "combat_rewards_group_id_fkey";
+            columns: ["group_id"];
+            isOneToOne: false;
+            referencedRelation: "combat_reward_groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      combat_roulette_items: {
+        Row: {
+          id: string;
+          tournament_id: string;
+          body: string;
+          order_index: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          tournament_id: string;
+          body: string;
+          order_index?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          tournament_id?: string;
+          body?: string;
+          order_index?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "combat_roulette_items_tournament_id_fkey";
+            columns: ["tournament_id"];
+            isOneToOne: false;
+            referencedRelation: "tournaments";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      combat_settings: {
+        Row: {
+          tournament_id: string;
+          absence_reward_note: string;
+          updated_at: string;
+        };
+        Insert: {
+          tournament_id: string;
+          absence_reward_note: string;
+          updated_at?: string;
+        };
+        Update: {
+          tournament_id?: string;
+          absence_reward_note?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "combat_settings_tournament_id_fkey";
+            columns: ["tournament_id"];
+            isOneToOne: true;
+            referencedRelation: "tournaments";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       hall_of_fame: {
         Row: {
           id: string;

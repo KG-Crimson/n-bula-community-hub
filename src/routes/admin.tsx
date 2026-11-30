@@ -30,7 +30,8 @@ type AdminNavItem = {
     | "/admin/torneos"
     | "/admin/salon"
     | "/admin/sectores"
-    | "/admin/aventura";
+    | "/admin/aventura"
+    | "/admin/combates";
   exact?: boolean;
 };
 
@@ -41,7 +42,7 @@ const ADMIN_NAV: AdminNavItem[] = [
   { label: "Sectores", to: "/admin/sectores", icon: Grid3x3 },
   { label: "Hall of Fame", to: "/admin/salon", icon: Star },
   { label: "Aventura", to: "/admin/aventura", icon: Map },
-  { label: "Combates", icon: Sword },
+  { label: "Combates", to: "/admin/combates", icon: Sword },
   { label: "Multimedia", icon: Image },
   { label: "Staff", icon: Users },
 ];

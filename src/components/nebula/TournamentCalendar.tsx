@@ -1,126 +1,95 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   CalendarDays,
   ChevronDown,
-  Swords,
-  Trophy,
-  Shield,
-  Sparkles,
-  Gauge,
-  Gavel,
   Gift,
-  Skull,
-  Target,
+  Gavel,
+  Gauge,
+  Shield,
   ShieldCheck,
+  Skull,
+  Sparkles,
+  Swords,
+  Target,
+  Trophy,
+  type LucideIcon,
 } from "lucide-react";
+import { supabase, supabaseConfigurationError } from "@/lib/supabase";
+import type { Database } from "@/types/database.types";
 
-type RulesSection = {
-  id: string;
-  icon: React.ReactNode;
-  title: string;
-  items: string[];
+type Tournament = Database["public"]["Tables"]["tournaments"]["Row"];
+type CombatRuleGroup = Database["public"]["Tables"]["combat_rule_groups"]["Row"];
+type CombatRule = Database["public"]["Tables"]["combat_rules"]["Row"];
+type CombatRewardGroup = Database["public"]["Tables"]["combat_reward_groups"]["Row"];
+type CombatReward = Database["public"]["Tables"]["combat_rewards"]["Row"];
+type RouletteItem = Database["public"]["Tables"]["combat_roulette_items"]["Row"];
+type CombatRuleSection = CombatRuleGroup & { rules: CombatRule[] };
+type CombatRewardSection = CombatRewardGroup & { rewards: CombatReward[] };
+
+const RULE_ICONS: Record<CombatRuleGroup["icon_name"], LucideIcon> = {
+  swords: Swords,
+  shield: Shield,
+  gauge: Gauge,
+  sparkles: Sparkles,
+  gavel: Gavel,
 };
 
-function RulesAccordion() {
-  const [openSection, setOpenSection] = useState<string | null>("general");
+const REWARD_ICONS: Record<CombatRewardGroup["icon_name"], LucideIcon> = {
+  trophy: Trophy,
+  skull: Skull,
+  "shield-check": ShieldCheck,
+};
 
-  const sections: RulesSection[] = [
-    {
-      id: "general",
-      icon: <Swords className="w-5 h-5 text-gold" />,
-      title: "Reglas generales",
-      items: [
-        "Cada participante jugará 4 combates en total. Los cruces serán aleatorios y únicamente contra jugadores de su propio grupo.",
-        "Los combates se disputarán los viernes y sábados a las 19:00 (hora de Chile).",
-        "El Poképaste debe enviarse como máximo 1 hora antes del combate.",
-        "Puntuación: victoria, 3 puntos; derrota, 1 punto; no presentarse, 0 puntos.",
-        "El equipo de Showdown debe tener exactamente los mismos movimientos y naturalezas que el equipo de la ROM al completar el tramo. Puede ser distinto al de la aventura.",
-        "Estadísticas fijas: IVs en 31 y EVs en 1.",
-        "Se debe respetar estrictamente el límite de nivel establecido para la jornada.",
-      ],
-    },
-    {
-      id: "restricciones",
-      icon: <Shield className="w-5 h-5 text-gold" />,
-      title: "Restricciones de combate",
-      items: [
-        "Se permite un máximo de 2 Pokémon especiales por equipo. La lista de Pokémon restringidos se detallará más adelante.",
-        "Sleep Clause: pierde automáticamente quien duerma directamente a 2 Pokémon del rival. No cuentan los Pokémon que se duerman por sí mismos (como con Descanso) ni los que se duerman debido a una habilidad.",
-        "Todos los Pokémon deben tener al menos 1 ataque de daño directo.",
-        "Tambor es válido siempre que el Pokémon no tenga equipada una baya Zidra ni posea el movimiento Relevo.",
-        "Un combate solo puede terminar 6-0 si un jugador derrota a todos los Pokémon del rival o si este se rinde.",
-        "Habilidades no permitidas por estar desbalanceadas: superguarda y veleta. Los Pokémon que tengan estas habilidades no podrán usarse.",
-        "MTs: la MT esquema no se puede utilizar.",
-        "1 hit KO: movimientos como frío polar, guillotina o fisura no se pueden utilizar.",
-      ],
-    },
-    {
-      id: "boosteo",
-      icon: <Gauge className="w-5 h-5 text-gold" />,
-      title: "Reglas de boosteo",
-      items: [
-        "Un Pokémon solo puede subir o bajar una misma estadística un máximo de +2 o -2 niveles mediante movimientos que cambian estadísticas directamente. Danza Espada (+2 Ataque) se puede usar 1 vez; Danza Dragón (+1 Ataque) hasta 2 veces. Llanto Falso (-2 Defensa Especial) se puede usar 1 vez sobre el mismo objetivo; Látigo (-1 Defensa), hasta 2 veces.",
-        "Los cambios de estadísticas que sean efectos secundarios de ataques no cuentan para ese límite. Por ejemplo, Puño Meteoro puede subir el Ataque y Psíquico puede bajar la Defensa Especial del rival, aunque se haya alcanzado el límite.",
-        "Simple duplica los cambios de estadísticas causados por movimientos directos, pero el máximo sigue siendo +2 o -2. Danza Dragón llega al límite con un uso; Danza Espada no se permite con Simple. La misma regla se aplica a las reducciones.",
-        "Respondón invierte los cambios de estadísticas. Abocajarro aumenta en +1 la Defensa y la Defensa Especial por uso, y solo puede usarse 2 veces. Sofoco aumenta en +2 el Ataque Especial por uso, y solo puede usarse 1 vez.",
-        "El límite de Respondón no aplica cuando el rival usa Intimidación o baja alguna estadística.",
-        "Superar el límite de boost establecido mediante movimientos o efectos directos causa la derrota automática.",
-      ],
-    },
-    {
-      id: "especiales",
-      icon: <Sparkles className="w-5 h-5 text-gold" />,
-      title: "Pokémon especiales",
-      items: [
-        "Para que la competencia sea lo más justa posible, se permiten ciertos Pokémon 'especiales' que pueden ocupar desde 1 hasta 2 espacios permitidos.",
-        "Pseudos: Dragonite, Tyranitar, Salamence, Metagross, Garchomp.",
-        "Singulares: Celebi, Manaphy, Shaymin.",
-        "Excepciones que cuentan como 2 especiales: Slaking, Darkrai, Mew, Jirachi, Shaymin (Forma Cielo), Deoxys (Forma Velocidad).",
-      ],
-    },
-    {
-      id: "penalizaciones",
-      icon: <Gavel className="w-5 h-5 text-gold" />,
-      title: "Penalizaciones",
-      items: [
-        "Infracción leve: se dará un aviso y se exigirá que no vuelva a ocurrir. La reincidencia eleva la infracción a moderada.",
-        "Infracción moderada: penalización en el torneo, que puede ir desde la reducción de puntos hasta perder el combate por default. La reincidencia eleva la infracción a grave.",
-        "Infracción grave: expulsión del torneo o shadow ban en el servidor.",
-        "Ban: la reincidencia de una infracción grave o cualquier acto irremediable conllevará la expulsión definitiva del servidor.",
-      ],
-    },
-  ];
+const REWARD_ICON_CLASSES: Record<CombatRewardGroup["icon_name"], string> = {
+  trophy: "text-emerald-400",
+  skull: "text-rose-400",
+  "shield-check": "text-muted-foreground",
+};
+
+function RulesAccordion({ sections }: { sections: CombatRuleSection[] }) {
+  const [openSection, setOpenSection] = useState<string | null>(null);
+  const [initialized, setInitialized] = useState(false);
+
+  useEffect(() => {
+    if (!initialized && sections.length > 0) {
+      setOpenSection(sections[0].id);
+      setInitialized(true);
+    }
+  }, [initialized, sections]);
 
   return (
     <div className="mt-10">
-      <div className="text-center mb-8">
-        <div className="text-[10px] font-bold tracking-[0.4em] text-gold mb-3">NORMATIVA</div>
-        <h3 className="font-display text-2xl sm:text-3xl md:text-4xl text-purple-gradient">
+      <div className="mb-8 text-center">
+        <div className="mb-3 text-[10px] font-bold tracking-[0.4em] text-gold">NORMATIVA</div>
+        <h3 className="font-display text-2xl text-purple-gradient sm:text-3xl md:text-4xl">
           REGLAS DE COMBATE
         </h3>
       </div>
 
-      <div className="card-nebula rounded-3xl p-4 md:p-8 bg-background/40 border border-gold/15 shadow-xl">
+      <div className="card-nebula rounded-3xl border border-gold/15 bg-background/40 p-4 shadow-xl md:p-8">
         <div className="space-y-3">
           {sections.map((section) => {
             const isOpen = openSection === section.id;
+            const RuleIcon = RULE_ICONS[section.icon_name];
             return (
               <div
                 key={section.id}
-                className="rounded-2xl border border-gold/10 bg-background/60 overflow-hidden"
+                className="overflow-hidden rounded-2xl border border-gold/10 bg-background/60"
               >
                 <button
+                  type="button"
+                  aria-expanded={isOpen}
                   onClick={() => setOpenSection(isOpen ? null : section.id)}
-                  className="w-full flex items-center justify-between p-4 text-left transition-colors hover:bg-gold/5"
+                  className="flex w-full items-center justify-between p-4 text-left transition-colors hover:bg-gold/5"
                 >
-                  <div className="flex items-center gap-3">
-                    {section.icon}
-                    <span className="font-display text-base sm:text-lg text-white">
+                  <span className="flex items-center gap-3">
+                    <RuleIcon className="h-5 w-5 text-gold" />
+                    <span className="font-display text-base text-white sm:text-lg">
                       {section.title}
                     </span>
-                  </div>
+                  </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-gold transition-transform duration-300 ${
+                    className={`h-5 w-5 text-gold transition-transform duration-300 ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -128,13 +97,13 @@ function RulesAccordion() {
                 {isOpen && (
                   <div className="px-4 pb-4 pt-0">
                     <ul className="space-y-3">
-                      {section.items.map((item, idx) => (
+                      {section.rules.map((rule) => (
                         <li
-                          key={idx}
-                          className="flex gap-3 text-sm text-muted-foreground leading-relaxed"
+                          key={rule.id}
+                          className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
                         >
-                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
-                          <span>{item}</span>
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                          <span>{rule.body}</span>
                         </li>
                       ))}
                     </ul>
@@ -143,109 +112,98 @@ function RulesAccordion() {
               </div>
             );
           })}
+          {sections.length === 0 && (
+            <p className="text-center text-sm text-muted-foreground">
+              Todavía no hay reglas de combate publicadas para esta edición.
+            </p>
+          )}
         </div>
       </div>
     </div>
   );
 }
 
-function RewardsSection() {
-  const combatRewards = [
-    {
-      label: "Ganador",
-      icon: <Trophy className="w-5 h-5 text-emerald-400" />,
-      items: [
-        "1 captura extra en la siguiente ruta",
-        "1 captura extra a elección del tramo anterior",
-        "1 giro de la ruleta",
-      ],
-    },
-    {
-      label: "Perdedor",
-      icon: <Skull className="w-5 h-5 text-rose-400" />,
-      items: ["2 capturas extra en la siguiente ruta"],
-    },
-    {
-      label: "No participar",
-      icon: <ShieldCheck className="w-5 h-5 text-muted-foreground" />,
-      items: ["No obtienes nada"],
-    },
-  ];
-
-  const rouletteItems = [
-    "Nada",
-    "Cambio de naturaleza",
-    "Objeto competitivo",
-    "Elegir 1 de las 3 habilidades de la ROM",
-    "Nada",
-    "Objeto evolutivo",
-    "Pokémon inicial",
-    "Pokémon Pseudo",
-    "Nada",
-    "Elegir próximo rival",
-    "Quitarle un Pokémon a tu rival (de los 6 que utilizó en el combate)",
-    "Captura extra",
-    "Escudo: protege a un Pokémon de morir, pero cuenta la vida perdida",
-    "Liberarle un Pokémon de la caja al rival",
-    "Megapiedra",
-  ];
-
+function RewardsSection({
+  groups,
+  rouletteItems,
+  absenceRewardNote,
+}: {
+  groups: CombatRewardSection[];
+  rouletteItems: RouletteItem[];
+  absenceRewardNote: string;
+}) {
   return (
     <div className="mt-10">
-      <div className="text-center mb-8">
-        <div className="text-[10px] font-bold tracking-[0.4em] text-gold mb-3">PREMIOS</div>
-        <h3 className="font-display text-2xl sm:text-3xl md:text-4xl text-purple-gradient">
+      <div className="mb-8 text-center">
+        <div className="mb-3 text-[10px] font-bold tracking-[0.4em] text-gold">PREMIOS</div>
+        <h3 className="font-display text-2xl text-purple-gradient sm:text-3xl md:text-4xl">
           RECOMPENSAS DE COMBATE
         </h3>
       </div>
 
-      <div className="card-nebula rounded-3xl p-4 md:p-8 bg-background/40 border border-gold/15 shadow-xl space-y-8">
+      <div className="card-nebula space-y-8 rounded-3xl border border-gold/15 bg-background/40 p-4 shadow-xl md:p-8">
         <div className="grid gap-4 sm:grid-cols-3">
-          {combatRewards.map((reward) => (
-            <div
-              key={reward.label}
-              className="rounded-2xl border border-gold/10 bg-background/60 p-4"
-            >
-              <div className="flex items-center gap-2 mb-3">
-                {reward.icon}
-                <span className="font-display text-base sm:text-lg text-white">{reward.label}</span>
+          {groups.map((group) => {
+            const RewardIcon = REWARD_ICONS[group.icon_name];
+            return (
+              <div
+                key={group.id}
+                className="rounded-2xl border border-gold/10 bg-background/60 p-4"
+              >
+                <div className="mb-3 flex items-center gap-2">
+                  <RewardIcon className={`h-5 w-5 ${REWARD_ICON_CLASSES[group.icon_name]}`} />
+                  <span className="font-display text-base text-white sm:text-lg">
+                    {group.title}
+                  </span>
+                </div>
+                <ul className="space-y-2">
+                  {group.rewards.map((reward) => (
+                    <li
+                      key={reward.id}
+                      className="flex gap-2 text-sm leading-relaxed text-muted-foreground"
+                    >
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                      <span>{reward.body}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="space-y-2">
-                {reward.items.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="flex gap-2 text-sm text-muted-foreground leading-relaxed"
-                  >
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+            );
+          })}
+          {groups.length === 0 && (
+            <p className="text-sm text-muted-foreground">
+              Todavía no hay recompensas publicadas para esta edición.
+            </p>
+          )}
         </div>
 
-        <p className="rounded-xl border border-gold/10 bg-background/60 p-4 text-sm leading-relaxed text-muted-foreground">
-          En caso de victoria por ausencia, el ganador obtiene un resultado de 3-0 y las recompensas
-          de combate correspondientes.
-        </p>
+        {absenceRewardNote && (
+          <p className="rounded-xl border border-gold/10 bg-background/60 p-4 text-sm leading-relaxed text-muted-foreground">
+            {absenceRewardNote}
+          </p>
+        )}
 
         <div className="rounded-2xl border border-gold/10 bg-background/60 p-4 md:p-6">
-          <div className="flex items-center gap-2 mb-4">
-            <Gift className="w-5 h-5 text-gold" />
-            <span className="font-display text-base sm:text-lg text-white">Ruleta</span>
+          <div className="mb-4 flex items-center gap-2">
+            <Gift className="h-5 w-5 text-gold" />
+            <span className="font-display text-base text-white sm:text-lg">Ruleta</span>
           </div>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {rouletteItems.map((item, idx) => (
+            {rouletteItems.map((item) => (
               <div
-                key={idx}
-                className="flex items-center gap-2 rounded-xl bg-background/40 border border-gold/5 px-3 py-2 text-sm text-muted-foreground"
+                key={item.id}
+                className="flex items-center gap-2 rounded-xl border border-gold/5 bg-background/40 px-3 py-2 text-sm text-muted-foreground"
               >
-                <Target className="w-3.5 h-3.5 text-gold/70 shrink-0" />
-                <span>{item}</span>
+                <Target className="h-3.5 w-3.5 shrink-0 text-gold/70" />
+                <span>{item.body}</span>
               </div>
             ))}
           </div>
+          {rouletteItems.length === 0 && (
+            <p className="text-sm text-muted-foreground">
+              Todavía no hay premios cargados en la ruleta.
+            </p>
+          )}
         </div>
       </div>
     </div>
@@ -253,15 +211,160 @@ function RewardsSection() {
 }
 
 export function TournamentCalendar() {
+  const [ruleSections, setRuleSections] = useState<CombatRuleSection[]>([]);
+  const [rewardSections, setRewardSections] = useState<CombatRewardSection[]>([]);
+  const [rouletteItems, setRouletteItems] = useState<RouletteItem[]>([]);
+  const [absenceRewardNote, setAbsenceRewardNote] = useState("");
+  const [tournament, setTournament] = useState<Tournament | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const loadCombatData = useCallback(async (showLoading = true) => {
+    const client = supabase;
+    if (!client) {
+      setError(supabaseConfigurationError);
+      setLoading(false);
+      return;
+    }
+
+    if (showLoading) setLoading(true);
+    setError(null);
+    const [
+      tournamentResult,
+      ruleGroupResult,
+      ruleResult,
+      rewardGroupResult,
+      rewardResult,
+      rouletteResult,
+      settingsResult,
+    ] = await Promise.all([
+      client.from("tournaments").select("*").order("created_at", { ascending: false }),
+      client.from("combat_rule_groups").select("*").order("order_index", { ascending: true }),
+      client.from("combat_rules").select("*").order("order_index", { ascending: true }),
+      client.from("combat_reward_groups").select("*").order("order_index", { ascending: true }),
+      client.from("combat_rewards").select("*").order("order_index", { ascending: true }),
+      client.from("combat_roulette_items").select("*").order("order_index", { ascending: true }),
+      client.from("combat_settings").select("*"),
+    ]);
+
+    const queryError =
+      tournamentResult.error ??
+      ruleGroupResult.error ??
+      ruleResult.error ??
+      rewardGroupResult.error ??
+      rewardResult.error ??
+      rouletteResult.error ??
+      settingsResult.error;
+    if (
+      queryError ||
+      !tournamentResult.data ||
+      !ruleGroupResult.data ||
+      !ruleResult.data ||
+      !rewardGroupResult.data ||
+      !rewardResult.data ||
+      !rouletteResult.data ||
+      !settingsResult.data
+    ) {
+      console.error(
+        "No se pudieron cargar las reglas y recompensas de combate.",
+        queryError ?? new Error("Supabase devolvió datos incompletos."),
+      );
+      setError(
+        "No se pudieron cargar las reglas y recompensas. Comprueba que la migración de Combates esté aplicada.",
+      );
+      setLoading(false);
+      return;
+    }
+
+    const orderedTournaments = [...tournamentResult.data].sort((left, right) =>
+      left.volume.localeCompare(right.volume, undefined, { numeric: true, sensitivity: "base" }),
+    );
+    const selectedTournament =
+      orderedTournaments.find((item) => item.status === "ongoing") ??
+      orderedTournaments.find((item) => item.status === "upcoming") ??
+      orderedTournaments[0] ??
+      null;
+    setTournament(selectedTournament);
+    setRuleSections(
+      selectedTournament
+        ? ruleGroupResult.data
+            .filter((group) => group.tournament_id === selectedTournament.id)
+            .map((group) => ({
+              ...group,
+              rules: ruleResult.data.filter((rule) => rule.group_id === group.id),
+            }))
+        : [],
+    );
+    setRewardSections(
+      selectedTournament
+        ? rewardGroupResult.data
+            .filter((group) => group.tournament_id === selectedTournament.id)
+            .map((group) => ({
+              ...group,
+              rewards: rewardResult.data.filter((reward) => reward.group_id === group.id),
+            }))
+        : [],
+    );
+    setRouletteItems(
+      selectedTournament
+        ? rouletteResult.data.filter((item) => item.tournament_id === selectedTournament.id)
+        : [],
+    );
+    setAbsenceRewardNote(
+      settingsResult.data.find((item) => item.tournament_id === selectedTournament?.id)
+        ?.absence_reward_note ?? "",
+    );
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    void loadCombatData();
+    const client = supabase;
+    if (!client) return;
+
+    let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    const refresh = () => {
+      if (refreshTimer) clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => void loadCombatData(false), 300);
+    };
+    const channel = client
+      .channel("public-combat-rules-rewards")
+      .on("postgres_changes", { event: "*", schema: "public", table: "tournaments" }, refresh)
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "combat_rule_groups" },
+        refresh,
+      )
+      .on("postgres_changes", { event: "*", schema: "public", table: "combat_rules" }, refresh)
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "combat_reward_groups" },
+        refresh,
+      )
+      .on("postgres_changes", { event: "*", schema: "public", table: "combat_rewards" }, refresh)
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "combat_roulette_items" },
+        refresh,
+      )
+      .on("postgres_changes", { event: "*", schema: "public", table: "combat_settings" }, refresh)
+      .subscribe();
+
+    return () => {
+      if (refreshTimer) clearTimeout(refreshTimer);
+      void client.removeChannel(channel);
+    };
+  }, [loadCombatData]);
+
   return (
-    <section id="calendario" className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <section id="calendario" className="relative px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-4xl">
-        <div className="text-center mb-10 sm:mb-14">
-          <div className="text-[10px] font-bold tracking-[0.4em] text-gold mb-3">COMBATES</div>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-6xl text-purple-gradient mb-4">
+        <div className="mb-10 text-center sm:mb-14">
+          <div className="mb-3 text-[10px] font-bold tracking-[0.4em] text-gold">COMBATES</div>
+          <h2 className="mb-4 font-display text-3xl text-purple-gradient sm:text-4xl md:text-6xl">
             PRÓXIMAMENTE
           </h2>
-          <p className="text-muted-foreground text-sm md:text-base px-4">
+          <p className="px-4 text-sm text-muted-foreground md:text-base">
             Los emparejamientos y la información de playoffs están por definirse.
           </p>
         </div>
@@ -275,8 +378,36 @@ export function TournamentCalendar() {
           </p>
         </div>
 
-        <RulesAccordion />
-        <RewardsSection />
+        {error && (
+          <p
+            className="mt-6 rounded-xl border border-pink/30 bg-pink/5 p-3 text-sm text-pink"
+            role="alert"
+          >
+            {error}
+          </p>
+        )}
+        {loading && (
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            Cargando reglas y recompensas...
+          </p>
+        )}
+        {!loading && !error && !tournament && (
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            Todavía no hay una edición de torneo configurada.
+          </p>
+        )}
+        {tournament && (
+          <p className="mt-6 text-center text-[10px] font-bold tracking-[0.3em] text-gold/70">
+            EDICIÓN {tournament.volume} · {tournament.game}
+          </p>
+        )}
+
+        <RulesAccordion sections={ruleSections} />
+        <RewardsSection
+          groups={rewardSections}
+          rouletteItems={rouletteItems}
+          absenceRewardNote={absenceRewardNote}
+        />
       </div>
     </section>
   );
