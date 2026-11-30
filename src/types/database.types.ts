@@ -185,6 +185,7 @@ export interface Database {
           runner_up_handle: string | null;
           players_count: number;
           avatar_seed: string | null;
+          avatar_url: string | null;
           logo_src: string | null;
           order_index: number;
           created_at: string;
@@ -192,13 +193,14 @@ export interface Database {
         };
         Insert: {
           id?: string;
-          tournament_id?: string;
+          tournament_id: string;
           volume: string;
           game: string;
           champion_handle: string;
           runner_up_handle?: string | null;
           players_count?: number;
           avatar_seed?: string | null;
+          avatar_url?: string | null;
           logo_src?: string | null;
           order_index?: number;
           created_at?: string;
@@ -213,11 +215,20 @@ export interface Database {
           runner_up_handle?: string | null;
           players_count?: number;
           avatar_seed?: string | null;
+          avatar_url?: string | null;
           logo_src?: string | null;
           order_index?: number;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "hall_of_fame_tournament_id_fkey";
+            columns: ["tournament_id"];
+            isOneToOne: true;
+            referencedRelation: "tournaments";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       champion_teams: {
         Row: {
@@ -246,7 +257,15 @@ export interface Database {
           paste_url?: string | null;
           order_index?: number;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "champion_teams_hall_of_fame_id_fkey";
+            columns: ["hall_of_fame_id"];
+            isOneToOne: false;
+            referencedRelation: "hall_of_fame";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       team_members: {
         Row: {
@@ -272,7 +291,15 @@ export interface Database {
           nickname?: string;
           order_index?: number;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "team_members_champion_team_id_fkey";
+            columns: ["champion_team_id"];
+            isOneToOne: false;
+            referencedRelation: "champion_teams";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       artworks: {
         Row: {
@@ -314,7 +341,22 @@ export interface Database {
       };
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      save_hall_of_fame_entry: {
+        Args: {
+          p_id: string | null;
+          p_tournament_id: string;
+          p_champion_handle: string;
+          p_runner_up_handle: string | null;
+          p_players_count: number;
+          p_avatar_seed: string | null;
+          p_avatar_url: string | null;
+          p_logo_src: string | null;
+          p_teams: Json;
+        };
+        Returns: string;
+      };
+    };
     Enums: {
       user_role: "staff" | "pokenauta";
     };
