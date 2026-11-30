@@ -794,6 +794,8 @@ export interface Database {
           image_url: string | null;
           gradient: string | null;
           tall: boolean;
+          likes: number;
+          order_index: number;
           approved: boolean;
           submitted_by: string | null;
           created_at: string;
@@ -806,6 +808,8 @@ export interface Database {
           image_url?: string | null;
           gradient?: string | null;
           tall?: boolean;
+          likes?: number;
+          order_index?: number;
           approved?: boolean;
           submitted_by?: string | null;
           created_at?: string;
@@ -818,6 +822,8 @@ export interface Database {
           image_url?: string | null;
           gradient?: string | null;
           tall?: boolean;
+          likes?: number;
+          order_index?: number;
           approved?: boolean;
           submitted_by?: string | null;
           updated_at?: string;

@@ -11,6 +11,7 @@
    - `migrations/20261130000400_sectores.sql`
    - `migrations/20261130000500_aventura.sql`
    - `migrations/20261130000600_combates.sql`
+   - `migrations/20261130000700_multimedia.sql`
 4. En Authentication → URL Configuration, configura la URL del sitio y añade
    las URLs locales/de producción que uses.
 5. Para promover una cuenta a staff, hazlo desde el SQL Editor después de
@@ -43,4 +44,9 @@ perfiles completos. Las tablas de aventura permiten lectura pública y reservan
 la gestión de tramos, hitos, rutas, zonas de playoffs y reglas al staff. Las
 reglas, recompensas y premios de ruleta de combate también tienen lectura
 pública y escritura reservada al staff; el calendario de enfrentamientos sigue
-gestionándose externamente.
+gestionándose externamente. Las obras multimedia solo son públicas después de
+la aprobación del staff; los usuarios pueden enviar obras y consultar el
+estado de sus propios envíos.
+Los envíos multimedia se suben al bucket público `artworks`; el navegador
+acepta solo JPG, PNG, WEBP y GIF de hasta 10 MB, y las políticas de Storage
+limitan la escritura a usuarios autenticados en su propia carpeta.
