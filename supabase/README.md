@@ -9,6 +9,7 @@
    - `migrations/20261130000200_anuncios.sql`
    - `migrations/20261130000300_tournaments_hall_of_fame.sql`
    - `migrations/20261130000400_sectores.sql`
+   - `migrations/20261130000500_aventura.sql`
 4. En Authentication → URL Configuration, configura la URL del sitio y añade
    las URLs locales/de producción que uses.
 5. Para promover una cuenta a staff, hazlo desde el SQL Editor después de
@@ -37,4 +38,5 @@ real. Las tablas de sectores, participantes, clasificación y reglas también
 permiten lectura pública y reservan la escritura al staff mediante RLS. El RPC
 `list_sector_profiles` permite que solo el staff consulte los nombres de
 pokenautas disponibles para asignar a los sectores, sin hacer públicos los
-perfiles completos.
+perfiles completos. Las tablas de aventura permiten lectura pública y reservan
+la gestión de tramos, hitos, rutas, zonas de playoffs y reglas al staff.

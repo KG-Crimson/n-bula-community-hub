@@ -283,6 +283,196 @@ export interface Database {
           },
         ];
       };
+      adventure_stages: {
+        Row: {
+          id: string;
+          tournament_id: string;
+          number: number;
+          order_index: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          tournament_id: string;
+          number: number;
+          order_index?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          tournament_id?: string;
+          number?: number;
+          order_index?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "adventure_stages_tournament_id_fkey";
+            columns: ["tournament_id"];
+            isOneToOne: false;
+            referencedRelation: "tournaments";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      stage_milestones: {
+        Row: {
+          id: string;
+          stage_id: string;
+          name: string;
+          level_cap: number;
+          order_index: number;
+        };
+        Insert: {
+          id?: string;
+          stage_id: string;
+          name: string;
+          level_cap: number;
+          order_index?: number;
+        };
+        Update: {
+          id?: string;
+          stage_id?: string;
+          name?: string;
+          level_cap?: number;
+          order_index?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "stage_milestones_stage_id_fkey";
+            columns: ["stage_id"];
+            isOneToOne: false;
+            referencedRelation: "adventure_stages";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      stage_routes: {
+        Row: {
+          id: string;
+          stage_id: string;
+          name: string;
+          order_index: number;
+        };
+        Insert: {
+          id?: string;
+          stage_id: string;
+          name: string;
+          order_index?: number;
+        };
+        Update: {
+          id?: string;
+          stage_id?: string;
+          name?: string;
+          order_index?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "stage_routes_stage_id_fkey";
+            columns: ["stage_id"];
+            isOneToOne: false;
+            referencedRelation: "adventure_stages";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      playoff_zones: {
+        Row: {
+          id: string;
+          tournament_id: string;
+          name: string;
+          order_index: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          tournament_id: string;
+          name: string;
+          order_index?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          tournament_id?: string;
+          name?: string;
+          order_index?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "playoff_zones_tournament_id_fkey";
+            columns: ["tournament_id"];
+            isOneToOne: false;
+            referencedRelation: "tournaments";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      rule_groups: {
+        Row: {
+          id: string;
+          tournament_id: string;
+          title: string;
+          icon_name: "shield" | "swords" | "ban" | "shield-alert" | "sparkles" | "gavel" | "trophy";
+          order_index: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          tournament_id: string;
+          title: string;
+          icon_name?:
+            "shield" | "swords" | "ban" | "shield-alert" | "sparkles" | "gavel" | "trophy";
+          order_index?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          tournament_id?: string;
+          title?: string;
+          icon_name?:
+            "shield" | "swords" | "ban" | "shield-alert" | "sparkles" | "gavel" | "trophy";
+          order_index?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "rule_groups_tournament_id_fkey";
+            columns: ["tournament_id"];
+            isOneToOne: false;
+            referencedRelation: "tournaments";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      rules: {
+        Row: {
+          id: string;
+          group_id: string;
+          body: string;
+          order_index: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          group_id: string;
+          body: string;
+          order_index?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          group_id?: string;
+          body?: string;
+          order_index?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "rules_group_id_fkey";
+            columns: ["group_id"];
+            isOneToOne: false;
+            referencedRelation: "rule_groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       hall_of_fame: {
         Row: {
           id: string;

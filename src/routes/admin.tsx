@@ -24,7 +24,13 @@ export const Route = createFileRoute("/admin")({
 type AdminNavItem = {
   label: string;
   icon: LucideIcon;
-  to?: "/admin" | "/admin/anuncios" | "/admin/torneos" | "/admin/salon" | "/admin/sectores";
+  to?:
+    | "/admin"
+    | "/admin/anuncios"
+    | "/admin/torneos"
+    | "/admin/salon"
+    | "/admin/sectores"
+    | "/admin/aventura";
   exact?: boolean;
 };
 
@@ -34,7 +40,7 @@ const ADMIN_NAV: AdminNavItem[] = [
   { label: "Torneos", to: "/admin/torneos", icon: Trophy },
   { label: "Sectores", to: "/admin/sectores", icon: Grid3x3 },
   { label: "Hall of Fame", to: "/admin/salon", icon: Star },
-  { label: "Aventura", icon: Map },
+  { label: "Aventura", to: "/admin/aventura", icon: Map },
   { label: "Combates", icon: Sword },
   { label: "Multimedia", icon: Image },
   { label: "Staff", icon: Users },

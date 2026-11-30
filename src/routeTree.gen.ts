@@ -21,6 +21,7 @@ import { Route as SectoresRouteImport } from './routes/sectores'
 import { Route as TorneosRouteImport } from './routes/torneos'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminAnunciosRouteImport } from './routes/admin/anuncios'
+import { Route as AdminAventuraRouteImport } from './routes/admin/aventura'
 import { Route as AdminSalonRouteImport } from './routes/admin/salon'
 import { Route as AdminSectoresRouteImport } from './routes/admin/sectores'
 import { Route as AdminTorneosRouteImport } from './routes/admin/torneos'
@@ -85,6 +86,11 @@ const AdminAnunciosRoute = AdminAnunciosRouteImport.update({
   path: '/anuncios',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAventuraRoute = AdminAventuraRouteImport.update({
+  id: '/aventura',
+  path: '/aventura',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminSalonRoute = AdminSalonRouteImport.update({
   id: '/salon',
   path: '/salon',
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/sectores': typeof SectoresRoute
   '/torneos': typeof TorneosRoute
   '/admin/anuncios': typeof AdminAnunciosRoute
+  '/admin/aventura': typeof AdminAventuraRoute
   '/admin/salon': typeof AdminSalonRoute
   '/admin/sectores': typeof AdminSectoresRoute
   '/admin/torneos': typeof AdminTorneosRoute
@@ -129,6 +136,7 @@ export interface FileRoutesByTo {
   '/sectores': typeof SectoresRoute
   '/torneos': typeof TorneosRoute
   '/admin/anuncios': typeof AdminAnunciosRoute
+  '/admin/aventura': typeof AdminAventuraRoute
   '/admin/salon': typeof AdminSalonRoute
   '/admin/sectores': typeof AdminSectoresRoute
   '/admin/torneos': typeof AdminTorneosRoute
@@ -147,6 +155,7 @@ export interface FileRoutesById {
   '/sectores': typeof SectoresRoute
   '/torneos': typeof TorneosRoute
   '/admin/anuncios': typeof AdminAnunciosRoute
+  '/admin/aventura': typeof AdminAventuraRoute
   '/admin/salon': typeof AdminSalonRoute
   '/admin/sectores': typeof AdminSectoresRoute
   '/admin/torneos': typeof AdminTorneosRoute
@@ -166,6 +175,7 @@ export interface FileRouteTypes {
     | '/sectores'
     | '/torneos'
     | '/admin/anuncios'
+    | '/admin/aventura'
     | '/admin/salon'
     | '/admin/sectores'
     | '/admin/torneos'
@@ -182,6 +192,7 @@ export interface FileRouteTypes {
     | '/sectores'
     | '/torneos'
     | '/admin/anuncios'
+    | '/admin/aventura'
     | '/admin/salon'
     | '/admin/sectores'
     | '/admin/torneos'
@@ -199,6 +210,7 @@ export interface FileRouteTypes {
     | '/sectores'
     | '/torneos'
     | '/admin/anuncios'
+    | '/admin/aventura'
     | '/admin/salon'
     | '/admin/sectores'
     | '/admin/torneos'
@@ -304,6 +316,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAnunciosRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/aventura': {
+      id: '/admin/aventura'
+      path: '/aventura'
+      fullPath: '/admin/aventura'
+      preLoaderRoute: typeof AdminAventuraRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/salon': {
       id: '/admin/salon'
       path: '/salon'
@@ -330,6 +349,7 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminAnunciosRoute: typeof AdminAnunciosRoute
+  AdminAventuraRoute: typeof AdminAventuraRoute
   AdminSalonRoute: typeof AdminSalonRoute
   AdminSectoresRoute: typeof AdminSectoresRoute
   AdminTorneosRoute: typeof AdminTorneosRoute
@@ -338,6 +358,7 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAnunciosRoute: AdminAnunciosRoute,
+  AdminAventuraRoute: AdminAventuraRoute,
   AdminSalonRoute: AdminSalonRoute,
   AdminSectoresRoute: AdminSectoresRoute,
   AdminTorneosRoute: AdminTorneosRoute,
