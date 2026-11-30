@@ -128,7 +128,7 @@ export interface Database {
           id: string;
           tournament_id: string;
           name: string;
-          is_champion: boolean;
+          color: string;
           order_index: number;
           created_at: string;
         };
@@ -136,7 +136,7 @@ export interface Database {
           id?: string;
           tournament_id: string;
           name: string;
-          is_champion?: boolean;
+          color?: string;
           order_index?: number;
           created_at?: string;
         };
@@ -144,36 +144,144 @@ export interface Database {
           id?: string;
           tournament_id?: string;
           name?: string;
-          is_champion?: boolean;
+          color?: string;
           order_index?: number;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "sectors_tournament_id_fkey";
+            columns: ["tournament_id"];
+            isOneToOne: false;
+            referencedRelation: "tournaments";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       sector_participants: {
         Row: {
           id: string;
+          tournament_id: string;
           sector_id: string;
+          profile_id: string | null;
           code: string;
           name: string;
+          slot: number;
           order_index: number;
           created_at: string;
         };
         Insert: {
           id?: string;
+          tournament_id: string;
           sector_id: string;
+          profile_id?: string | null;
           code: string;
           name: string;
+          slot: number;
           order_index?: number;
           created_at?: string;
         };
         Update: {
           id?: string;
+          tournament_id?: string;
           sector_id?: string;
+          profile_id?: string | null;
           code?: string;
           name?: string;
+          slot?: number;
           order_index?: number;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "sector_participants_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "sector_participants_sector_id_fkey";
+            columns: ["sector_id"];
+            isOneToOne: false;
+            referencedRelation: "sectors";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "sector_participants_tournament_id_fkey";
+            columns: ["tournament_id"];
+            isOneToOne: false;
+            referencedRelation: "tournaments";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      sector_standings: {
+        Row: {
+          id: string;
+          sector_id: string;
+          points: number;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          sector_id: string;
+          points?: number;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          sector_id?: string;
+          points?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sector_standings_sector_id_fkey";
+            columns: ["sector_id"];
+            isOneToOne: true;
+            referencedRelation: "sectors";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      sector_championship_items: {
+        Row: {
+          id: string;
+          tournament_id: string;
+          category: "scoring" | "mission" | "collaboration" | "recognition" | "reward";
+          title: string;
+          description: string | null;
+          points: string | null;
+          order_index: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          tournament_id: string;
+          category: "scoring" | "mission" | "collaboration" | "recognition" | "reward";
+          title: string;
+          description?: string | null;
+          points?: string | null;
+          order_index?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          tournament_id?: string;
+          category?: "scoring" | "mission" | "collaboration" | "recognition" | "reward";
+          title?: string;
+          description?: string | null;
+          points?: string | null;
+          order_index?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sector_championship_items_tournament_id_fkey";
+            columns: ["tournament_id"];
+            isOneToOne: false;
+            referencedRelation: "tournaments";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       hall_of_fame: {
         Row: {
@@ -355,6 +463,13 @@ export interface Database {
           p_teams: Json;
         };
         Returns: string;
+      };
+      list_sector_profiles: {
+        Args: Record<string, never>;
+        Returns: {
+          id: string;
+          username: string;
+        }[];
       };
     };
     Enums: {

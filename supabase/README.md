@@ -8,6 +8,7 @@
    - `migrations/20261130000100_profiles.sql`
    - `migrations/20261130000200_anuncios.sql`
    - `migrations/20261130000300_tournaments_hall_of_fame.sql`
+   - `migrations/20261130000400_sectores.sql`
 4. En Authentication → URL Configuration, configura la URL del sitio y añade
    las URLs locales/de producción que uses.
 5. Para promover una cuenta a staff, hazlo desde el SQL Editor después de
@@ -32,5 +33,8 @@ creación, edición y eliminación para staff mediante RLS; la migración tambi�
 activa la publicación en tiempo real cuando `supabase_realtime` está disponible.
 Las tablas de torneos, eventos y Salón de la Fama tienen las mismas reglas de
 lectura pública y escritura exclusiva del staff, con actualizaciones en tiempo
-real. Las siguientes tablas de contenido también deben tener sus propias
-políticas RLS antes de permitir operaciones desde el cliente.
+real. Las tablas de sectores, participantes, clasificación y reglas también
+permiten lectura pública y reservan la escritura al staff mediante RLS. El RPC
+`list_sector_profiles` permite que solo el staff consulte los nombres de
+pokenautas disponibles para asignar a los sectores, sin hacer públicos los
+perfiles completos.

@@ -25,12 +25,10 @@ function AdminDashboard() {
       </div>
 
       <div className="card-nebula rounded-2xl border border-gold/20 p-5 sm:p-6">
-        <div className="font-display text-sm tracking-widest text-gold mb-2">
-          FASE 3 · TORNEOS Y HALL OF FAME
-        </div>
+        <div className="font-display text-sm tracking-widest text-gold mb-2">FASE 4 · SECTORES</div>
         <p className="text-sm text-muted-foreground">
-          La gestión de anuncios, torneos y Salón de la Fama está disponible desde la navegación del
-          panel. Otras secciones se incorporarán en las siguientes fases.
+          La gestión de anuncios, torneos, Salón de la Fama y sectores está disponible desde la
+          navegación del panel. Otras secciones se incorporarán en las siguientes fases.
         </p>
       </div>
     </div>
